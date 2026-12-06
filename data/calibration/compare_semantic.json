@@ -1,0 +1,4698 @@
+{
+ "baseline_1.0.1": {
+  "all": {
+   "n": 45,
+   "provider_hit": 0.15555555555555556,
+   "domain_hit": 0.08888888888888889,
+   "arch_ok": 0.2222222222222222,
+   "unknown": 0.7111111111111111,
+   "cap_cov": 0.2777777777777778,
+   "rows": [
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B01",
+     "expected": "review_code",
+     "accept": [
+      "security-review",
+      "differential-review"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "fix_bug",
+     "selected": [
+      "systematic-debugging",
+      "debugging-and-error-recovery",
+      "agent-introspection-debugging",
+      "systematic-debugging",
+      "agent-introspection-debugging",
+      "debugging-and-error-recovery",
+      "test-driven-development",
+      "incremental-implementation",
+      "source-driven-development",
+      "test-driven-development",
+      "verification-loop",
+      "systematic-debugging"
+     ],
+     "provider_hit": true,
+     "domain_top1": "systematic-debugging",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B02",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B03",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "siie",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "verification-loop",
+      "systematic-debugging",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.5,
+     "unknown": false,
+     "method": null,
+     "id": "B04",
+     "expected": "build_feature",
+     "accept": [
+      "incremental-implementation",
+      "frontend-design"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B05",
+     "expected": "build_feature",
+     "accept": [
+      "web-perf",
+      "vercel-react-best-practices"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "media_production",
+     "selected": [
+      "style-sampling",
+      "hyperframes",
+      "hyperframes-registry",
+      "media-use",
+      "hyperframes",
+      "reverse-any-video",
+      "hyperframes-cli",
+      "reverse-any-video",
+      "hyperframes-registry"
+     ],
+     "provider_hit": false,
+     "domain_top1": "style-sampling",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": null,
+     "id": "B06",
+     "expected": "automate",
+     "accept": [
+      "docker-build-strategies"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B07",
+     "expected": "automate",
+     "accept": [
+      "docker-compose-patterns"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B08",
+     "expected": "media_production",
+     "accept": [
+      "hyperframes",
+      "media-use"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B09",
+     "expected": "media_production",
+     "accept": [
+      "hyperframes-cli",
+      "hyperframes"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B10",
+     "expected": "data_analysis",
+     "accept": [
+      "xlsx"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "web-design-guidelines",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "web-perf",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "frontend-design"
+     ],
+     "provider_hit": false,
+     "domain_top1": "frontend-design",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": null,
+     "id": "B11",
+     "expected": "data_analysis",
+     "accept": [
+      "xlsx"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "web-design-guidelines",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "web-perf",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "frontend-design"
+     ],
+     "provider_hit": false,
+     "domain_top1": "frontend-design",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": null,
+     "id": "B12",
+     "expected": "build_feature",
+     "accept": [
+      "copywriting"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B13",
+     "expected": "build_feature",
+     "accept": [
+      "seo-audit",
+      "schema"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B14",
+     "expected": "research",
+     "accept": [
+      "research"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B15",
+     "expected": "review_code",
+     "accept": [
+      "improve-codebase-architecture"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B16",
+     "expected": "security_audit",
+     "accept": [
+      "security-review",
+      "security-and-hardening"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B17",
+     "expected": "security_audit",
+     "accept": [
+      "security-and-hardening"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B18",
+     "expected": "build_feature",
+     "accept": [
+      "mcp-builder"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B19",
+     "expected": "unknown",
+     "accept": [
+      "documentation-and-adrs"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.5,
+     "unknown": true,
+     "method": null,
+     "id": "B20",
+     "expected": "memory_task",
+     "accept": [
+      "persistent-memory"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "skill_evolution",
+     "selected": [
+      "siie",
+      "skill-doctor",
+      "find-skills",
+      "find-skills",
+      "siie",
+      "search-first",
+      "security-and-hardening",
+      "verification-loop",
+      "systematic-debugging",
+      "test-driven-development",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": true,
+     "domain_top1": "skill-doctor",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B21",
+     "expected": "skill_evolution",
+     "accept": [
+      "find-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "research",
+     "selected": [
+      "council",
+      "search-first",
+      "research",
+      "context7-cli",
+      "research",
+      "source-driven-development",
+      "research",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": true,
+     "domain_top1": "council",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B22",
+     "expected": "skill_evolution",
+     "accept": [
+      "siie"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "skill_evolution",
+     "selected": [
+      "siie",
+      "skill-doctor",
+      "find-skills",
+      "find-skills",
+      "siie",
+      "search-first",
+      "security-and-hardening",
+      "verification-loop",
+      "systematic-debugging",
+      "test-driven-development",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": false,
+     "domain_top1": "skill-doctor",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B23",
+     "expected": "skill_evolution",
+     "accept": [
+      "skill-creator",
+      "writing-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 1.0,
+     "unknown": true,
+     "method": null,
+     "id": "B24",
+     "expected": "automate",
+     "accept": [
+      "dispatching-parallel-agents"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "clone_product",
+     "selected": [
+      "replica-recon",
+      "reverse-engineering-saas",
+      "clone-website",
+      "replica-architect",
+      "supabase-postgres-best-practices",
+      "replica-build",
+      "vercel-react-best-practices",
+      "incremental-implementation"
+     ],
+     "provider_hit": true,
+     "domain_top1": "replica-recon",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B25",
+     "expected": "clone_product",
+     "accept": [
+      "clone-website",
+      "replica-recon"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B26",
+     "expected": "clone_product",
+     "accept": [
+      "replica-build",
+      "replica-architect"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B27",
+     "expected": "design_ui",
+     "accept": [
+      "web-design-guidelines",
+      "ui-ux-pro-max"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "web-design-guidelines",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "web-perf",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "frontend-design"
+     ],
+     "provider_hit": true,
+     "domain_top1": "frontend-design",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B28",
+     "expected": "design_ui",
+     "accept": [
+      "replica-design",
+      "frontend-design"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B29",
+     "expected": "build_feature",
+     "accept": [
+      "supabase-postgres-best-practices",
+      "supabase"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B30",
+     "expected": "research",
+     "accept": [
+      "context7-cli"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B31",
+     "expected": "security_audit",
+     "accept": [
+      "github-actions-hardening"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B32",
+     "expected": "automate",
+     "accept": [
+      "shipping-and-launch"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "continuous-agent-loop",
+      "agent-browser",
+      "continuous-agent-loop",
+      "agent-browser",
+      "verification-loop",
+      "systematic-debugging",
+      "test-driven-development"
+     ],
+     "provider_hit": true,
+     "domain_top1": "continuous-agent-loop",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B33",
+     "expected": "build_feature",
+     "accept": [
+      "test-driven-development",
+      "verification-loop"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 1.0,
+     "unknown": true,
+     "method": null,
+     "id": "B34",
+     "expected": "review_code",
+     "accept": [
+      "verification-before-completion"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B35",
+     "expected": "unknown",
+     "accept": [
+      "agent-self-evaluation"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B36",
+     "expected": "build_feature",
+     "accept": [
+      "context-engineering"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B37",
+     "expected": "data_analysis",
+     "accept": [
+      "pdf"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B38",
+     "expected": "media_production",
+     "accept": [
+      "pptx"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.5,
+     "unknown": true,
+     "method": null,
+     "id": "B39",
+     "expected": "research",
+     "accept": [
+      "search-first",
+      "find-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "fix_bug",
+     "selected": [
+      "systematic-debugging",
+      "debugging-and-error-recovery",
+      "agent-introspection-debugging",
+      "systematic-debugging",
+      "agent-introspection-debugging",
+      "debugging-and-error-recovery",
+      "test-driven-development",
+      "incremental-implementation",
+      "source-driven-development",
+      "test-driven-development",
+      "verification-loop",
+      "systematic-debugging"
+     ],
+     "provider_hit": true,
+     "domain_top1": "systematic-debugging",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B40",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B41",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B42",
+     "expected": "build_feature",
+     "accept": [
+      "copywriting",
+      "cro"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B43",
+     "expected": "data_analysis",
+     "accept": [
+      "analytics"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "siie",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "verification-loop",
+      "systematic-debugging",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": null,
+     "id": "B44",
+     "expected": "automate",
+     "accept": [
+      "ci-cd-and-automation",
+      "github-actions-templates"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 1.0,
+     "unknown": true,
+     "method": null,
+     "id": "B45",
+     "expected": "unknown",
+     "accept": [],
+     "domain_hit": false,
+     "arch_ok": true
+    }
+   ]
+  },
+  "train": {
+   "n": 30,
+   "provider_hit": 0.1,
+   "domain_hit": 0.03333333333333333,
+   "arch_ok": 0.16666666666666666,
+   "unknown": 0.7333333333333333,
+   "cap_cov": 0.23333333333333334,
+   "rows": [
+    {
+     "task_type": "fix_bug",
+     "selected": [
+      "systematic-debugging",
+      "debugging-and-error-recovery",
+      "agent-introspection-debugging",
+      "systematic-debugging",
+      "agent-introspection-debugging",
+      "debugging-and-error-recovery",
+      "test-driven-development",
+      "incremental-implementation",
+      "source-driven-development",
+      "test-driven-development",
+      "verification-loop",
+      "systematic-debugging"
+     ],
+     "provider_hit": true,
+     "domain_top1": "systematic-debugging",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B02",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B03",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B05",
+     "expected": "build_feature",
+     "accept": [
+      "web-perf",
+      "vercel-react-best-practices"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "media_production",
+     "selected": [
+      "style-sampling",
+      "hyperframes",
+      "hyperframes-registry",
+      "media-use",
+      "hyperframes",
+      "reverse-any-video",
+      "hyperframes-cli",
+      "reverse-any-video",
+      "hyperframes-registry"
+     ],
+     "provider_hit": false,
+     "domain_top1": "style-sampling",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": null,
+     "id": "B06",
+     "expected": "automate",
+     "accept": [
+      "docker-build-strategies"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B08",
+     "expected": "media_production",
+     "accept": [
+      "hyperframes",
+      "media-use"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B09",
+     "expected": "media_production",
+     "accept": [
+      "hyperframes-cli",
+      "hyperframes"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "web-design-guidelines",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "web-perf",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "frontend-design"
+     ],
+     "provider_hit": false,
+     "domain_top1": "frontend-design",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": null,
+     "id": "B11",
+     "expected": "data_analysis",
+     "accept": [
+      "xlsx"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "web-design-guidelines",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "web-perf",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "frontend-design"
+     ],
+     "provider_hit": false,
+     "domain_top1": "frontend-design",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": null,
+     "id": "B12",
+     "expected": "build_feature",
+     "accept": [
+      "copywriting"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B14",
+     "expected": "research",
+     "accept": [
+      "research"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B15",
+     "expected": "review_code",
+     "accept": [
+      "improve-codebase-architecture"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B17",
+     "expected": "security_audit",
+     "accept": [
+      "security-and-hardening"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B18",
+     "expected": "build_feature",
+     "accept": [
+      "mcp-builder"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.5,
+     "unknown": true,
+     "method": null,
+     "id": "B20",
+     "expected": "memory_task",
+     "accept": [
+      "persistent-memory"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "skill_evolution",
+     "selected": [
+      "siie",
+      "skill-doctor",
+      "find-skills",
+      "find-skills",
+      "siie",
+      "search-first",
+      "security-and-hardening",
+      "verification-loop",
+      "systematic-debugging",
+      "test-driven-development",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": true,
+     "domain_top1": "skill-doctor",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B21",
+     "expected": "skill_evolution",
+     "accept": [
+      "find-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "skill_evolution",
+     "selected": [
+      "siie",
+      "skill-doctor",
+      "find-skills",
+      "find-skills",
+      "siie",
+      "search-first",
+      "security-and-hardening",
+      "verification-loop",
+      "systematic-debugging",
+      "test-driven-development",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": false,
+     "domain_top1": "skill-doctor",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B23",
+     "expected": "skill_evolution",
+     "accept": [
+      "skill-creator",
+      "writing-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 1.0,
+     "unknown": true,
+     "method": null,
+     "id": "B24",
+     "expected": "automate",
+     "accept": [
+      "dispatching-parallel-agents"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B26",
+     "expected": "clone_product",
+     "accept": [
+      "replica-build",
+      "replica-architect"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B27",
+     "expected": "design_ui",
+     "accept": [
+      "web-design-guidelines",
+      "ui-ux-pro-max"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B29",
+     "expected": "build_feature",
+     "accept": [
+      "supabase-postgres-best-practices",
+      "supabase"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B30",
+     "expected": "research",
+     "accept": [
+      "context7-cli"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B32",
+     "expected": "automate",
+     "accept": [
+      "shipping-and-launch"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "continuous-agent-loop",
+      "agent-browser",
+      "continuous-agent-loop",
+      "agent-browser",
+      "verification-loop",
+      "systematic-debugging",
+      "test-driven-development"
+     ],
+     "provider_hit": true,
+     "domain_top1": "continuous-agent-loop",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B33",
+     "expected": "build_feature",
+     "accept": [
+      "test-driven-development",
+      "verification-loop"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B35",
+     "expected": "unknown",
+     "accept": [
+      "agent-self-evaluation"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B36",
+     "expected": "build_feature",
+     "accept": [
+      "context-engineering"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B38",
+     "expected": "media_production",
+     "accept": [
+      "pptx"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.5,
+     "unknown": true,
+     "method": null,
+     "id": "B39",
+     "expected": "research",
+     "accept": [
+      "search-first",
+      "find-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B41",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B42",
+     "expected": "build_feature",
+     "accept": [
+      "copywriting",
+      "cro"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "siie",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "verification-loop",
+      "systematic-debugging",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": null,
+     "id": "B44",
+     "expected": "automate",
+     "accept": [
+      "ci-cd-and-automation",
+      "github-actions-templates"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 1.0,
+     "unknown": true,
+     "method": null,
+     "id": "B45",
+     "expected": "unknown",
+     "accept": [],
+     "domain_hit": false,
+     "arch_ok": true
+    }
+   ]
+  },
+  "test": {
+   "n": 15,
+   "provider_hit": 0.26666666666666666,
+   "domain_hit": 0.2,
+   "arch_ok": 0.3333333333333333,
+   "unknown": 0.6666666666666666,
+   "cap_cov": 0.36666666666666664,
+   "rows": [
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B01",
+     "expected": "review_code",
+     "accept": [
+      "security-review",
+      "differential-review"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "siie",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "verification-loop",
+      "systematic-debugging",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.5,
+     "unknown": false,
+     "method": null,
+     "id": "B04",
+     "expected": "build_feature",
+     "accept": [
+      "incremental-implementation",
+      "frontend-design"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B07",
+     "expected": "automate",
+     "accept": [
+      "docker-compose-patterns"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B10",
+     "expected": "data_analysis",
+     "accept": [
+      "xlsx"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B13",
+     "expected": "build_feature",
+     "accept": [
+      "seo-audit",
+      "schema"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B16",
+     "expected": "security_audit",
+     "accept": [
+      "security-review",
+      "security-and-hardening"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B19",
+     "expected": "unknown",
+     "accept": [
+      "documentation-and-adrs"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "research",
+     "selected": [
+      "council",
+      "search-first",
+      "research",
+      "context7-cli",
+      "research",
+      "source-driven-development",
+      "research",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": true,
+     "domain_top1": "council",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B22",
+     "expected": "skill_evolution",
+     "accept": [
+      "siie"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "clone_product",
+     "selected": [
+      "replica-recon",
+      "reverse-engineering-saas",
+      "clone-website",
+      "replica-architect",
+      "supabase-postgres-best-practices",
+      "replica-build",
+      "vercel-react-best-practices",
+      "incremental-implementation"
+     ],
+     "provider_hit": true,
+     "domain_top1": "replica-recon",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B25",
+     "expected": "clone_product",
+     "accept": [
+      "clone-website",
+      "replica-recon"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "web-design-guidelines",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "web-perf",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "frontend-design"
+     ],
+     "provider_hit": true,
+     "domain_top1": "frontend-design",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B28",
+     "expected": "design_ui",
+     "accept": [
+      "replica-design",
+      "frontend-design"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B31",
+     "expected": "security_audit",
+     "accept": [
+      "github-actions-hardening"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 1.0,
+     "unknown": true,
+     "method": null,
+     "id": "B34",
+     "expected": "review_code",
+     "accept": [
+      "verification-before-completion"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B37",
+     "expected": "data_analysis",
+     "accept": [
+      "pdf"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "fix_bug",
+     "selected": [
+      "systematic-debugging",
+      "debugging-and-error-recovery",
+      "agent-introspection-debugging",
+      "systematic-debugging",
+      "agent-introspection-debugging",
+      "debugging-and-error-recovery",
+      "test-driven-development",
+      "incremental-implementation",
+      "source-driven-development",
+      "test-driven-development",
+      "verification-loop",
+      "systematic-debugging"
+     ],
+     "provider_hit": true,
+     "domain_top1": "systematic-debugging",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": null,
+     "id": "B40",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": null,
+     "id": "B43",
+     "expected": "data_analysis",
+     "accept": [
+      "analytics"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    }
+   ]
+  }
+ },
+ "semantic_1.5": {
+  "all": {
+   "n": 45,
+   "provider_hit": 0.6666666666666666,
+   "domain_hit": 0.37777777777777777,
+   "arch_ok": 0.6888888888888889,
+   "unknown": 0.06666666666666667,
+   "cap_cov": 0.7333333333333333,
+   "rows": [
+    {
+     "task_type": "review_code",
+     "selected": [
+      "differential-review",
+      "code-review-and-quality",
+      "security-review",
+      "security-and-hardening",
+      "security-review",
+      "github-actions-hardening",
+      "verification-loop",
+      "test-driven-development",
+      "systematic-debugging",
+      "fp-check",
+      "documentation-and-adrs",
+      "verification-before-completion"
+     ],
+     "provider_hit": true,
+     "domain_top1": "differential-review",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B01",
+     "expected": "review_code",
+     "accept": [
+      "security-review",
+      "differential-review"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "fix_bug",
+     "selected": [
+      "systematic-debugging",
+      "debugging-and-error-recovery",
+      "verification-loop",
+      "systematic-debugging",
+      "agent-introspection-debugging",
+      "debugging-and-error-recovery",
+      "test-driven-development",
+      "incremental-implementation",
+      "source-driven-development",
+      "verification-before-completion",
+      "test-driven-development",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "systematic-debugging",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B02",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "github-actions-hardening",
+      "verification-before-completion",
+      "verification-loop",
+      "doubt-driven-development"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.5,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B03",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "incremental-implementation",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "incremental-implementation",
+      "test-driven-development",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "incremental-implementation",
+     "cap_cov": 0.5,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B04",
+     "expected": "build_feature",
+     "accept": [
+      "incremental-implementation",
+      "frontend-design"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": "none",
+     "id": "B05",
+     "expected": "build_feature",
+     "accept": [
+      "web-perf",
+      "vercel-react-best-practices"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "docker-build-strategies",
+      "parallel-execution-optimizer",
+      "docker-compose-patterns",
+      "docker-build-strategies",
+      "docker-compose-patterns",
+      "ci-cd-and-automation",
+      "continuous-agent-loop",
+      "verification-before-completion",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "docker-build-strategies",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B06",
+     "expected": "automate",
+     "accept": [
+      "docker-build-strategies"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "docker-compose-patterns",
+      "parallel-execution-optimizer",
+      "docker-build-strategies",
+      "docker-compose-patterns",
+      "docker-build-strategies",
+      "ci-cd-and-automation",
+      "continuous-agent-loop",
+      "verification-before-completion",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "docker-compose-patterns",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B07",
+     "expected": "automate",
+     "accept": [
+      "docker-compose-patterns"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "media_production",
+     "selected": [
+      "style-sampling",
+      "hyperframes",
+      "hyperframes-registry",
+      "media-use",
+      "hyperframes",
+      "reverse-any-video",
+      "hyperframes-cli",
+      "reverse-any-video",
+      "style-sampling"
+     ],
+     "provider_hit": true,
+     "domain_top1": "style-sampling",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B08",
+     "expected": "media_production",
+     "accept": [
+      "hyperframes",
+      "media-use"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "media_production",
+     "selected": [
+      "style-sampling",
+      "hyperframes",
+      "hyperframes-registry",
+      "media-use",
+      "hyperframes",
+      "reverse-any-video",
+      "hyperframes-cli",
+      "reverse-any-video",
+      "style-sampling"
+     ],
+     "provider_hit": true,
+     "domain_top1": "style-sampling",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B09",
+     "expected": "media_production",
+     "accept": [
+      "hyperframes-cli",
+      "hyperframes"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "analytics",
+      "xlsx",
+      "supabase-postgres-best-practices",
+      "analytics",
+      "xlsx",
+      "docx",
+      "analytics",
+      "pdf",
+      "pptx"
+     ],
+     "provider_hit": true,
+     "domain_top1": "analytics",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B10",
+     "expected": "data_analysis",
+     "accept": [
+      "xlsx"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "xlsx",
+      "analytics",
+      "supabase-postgres-best-practices",
+      "xlsx",
+      "analytics",
+      "docx",
+      "xlsx",
+      "analytics",
+      "pdf"
+     ],
+     "provider_hit": true,
+     "domain_top1": "xlsx",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B11",
+     "expected": "data_analysis",
+     "accept": [
+      "xlsx"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B12",
+     "expected": "build_feature",
+     "accept": [
+      "copywriting"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "seo-audit",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "web-design-guidelines"
+     ],
+     "provider_hit": true,
+     "domain_top1": "search-first",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B13",
+     "expected": "build_feature",
+     "accept": [
+      "seo-audit",
+      "schema"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "research",
+     "selected": [
+      "writing-plans",
+      "brainstorming",
+      "siie",
+      "research",
+      "context7-cli",
+      "council",
+      "doubt-driven-development",
+      "council",
+      "research",
+      "persistent-memory",
+      "autonomous-execution",
+      "siie"
+     ],
+     "provider_hit": true,
+     "domain_top1": "research",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B14",
+     "expected": "research",
+     "accept": [
+      "research"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "review_code",
+     "selected": [
+      "differential-review",
+      "code-review-and-quality",
+      "receiving-code-review",
+      "security-and-hardening",
+      "security-review",
+      "github-actions-hardening",
+      "verification-loop",
+      "test-driven-development",
+      "systematic-debugging",
+      "documentation-and-adrs",
+      "verification-before-completion",
+      "safety-guard"
+     ],
+     "provider_hit": false,
+     "domain_top1": "differential-review",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B15",
+     "expected": "review_code",
+     "accept": [
+      "improve-codebase-architecture"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "security_audit",
+     "selected": [
+      "security-and-hardening",
+      "security-review",
+      "github-actions-hardening",
+      "security-review",
+      "fp-check",
+      "security-and-hardening",
+      "fp-check",
+      "verification-before-completion",
+      "security-and-hardening",
+      "safety-guard",
+      "documentation-and-adrs",
+      "caveman"
+     ],
+     "provider_hit": true,
+     "domain_top1": "security-and-hardening",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B16",
+     "expected": "security_audit",
+     "accept": [
+      "security-review",
+      "security-and-hardening"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "security_audit",
+     "selected": [
+      "security-and-hardening",
+      "fp-check",
+      "differential-review",
+      "security-review",
+      "fp-check",
+      "github-actions-hardening",
+      "fp-check",
+      "verification-before-completion",
+      "verification-loop",
+      "safety-guard",
+      "documentation-and-adrs",
+      "caveman"
+     ],
+     "provider_hit": true,
+     "domain_top1": "security-and-hardening",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B17",
+     "expected": "security_audit",
+     "accept": [
+      "security-and-hardening"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B18",
+     "expected": "build_feature",
+     "accept": [
+      "mcp-builder"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "spec-driven-development"
+     ],
+     "provider_hit": false,
+     "domain_top1": null,
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": "none",
+     "id": "B19",
+     "expected": "unknown",
+     "accept": [
+      "documentation-and-adrs"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "memory_task",
+     "selected": [
+      "persistent-memory",
+      "siie",
+      "autonomous-execution",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": true,
+     "domain_top1": "persistent-memory",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B20",
+     "expected": "memory_task",
+     "accept": [
+      "persistent-memory"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "skill_evolution",
+     "selected": [
+      "siie",
+      "skill-doctor",
+      "find-skills",
+      "find-skills",
+      "siie",
+      "search-first",
+      "agent-architecture-audit",
+      "security-and-hardening",
+      "github-actions-hardening",
+      "verification-loop",
+      "autonomous-execution",
+      "verification-before-completion",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": true,
+     "domain_top1": "skill-doctor",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B21",
+     "expected": "skill_evolution",
+     "accept": [
+      "find-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "research",
+     "selected": [
+      "writing-plans",
+      "brainstorming",
+      "siie",
+      "research",
+      "context7-cli",
+      "council",
+      "doubt-driven-development",
+      "council",
+      "research",
+      "persistent-memory",
+      "autonomous-execution",
+      "siie"
+     ],
+     "provider_hit": true,
+     "domain_top1": "research",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B22",
+     "expected": "skill_evolution",
+     "accept": [
+      "siie"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "skill_evolution",
+     "selected": [
+      "siie",
+      "skill-doctor",
+      "find-skills",
+      "find-skills",
+      "siie",
+      "search-first",
+      "agent-architecture-audit",
+      "security-and-hardening",
+      "github-actions-hardening",
+      "verification-loop",
+      "autonomous-execution",
+      "verification-before-completion",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": false,
+     "domain_top1": "skill-doctor",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B23",
+     "expected": "skill_evolution",
+     "accept": [
+      "skill-creator",
+      "writing-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "parallel-execution-optimizer",
+      "dispatching-parallel-agents",
+      "council",
+      "ci-cd-and-automation",
+      "parallel-execution-optimizer",
+      "dispatching-parallel-agents",
+      "continuous-agent-loop",
+      "verification-before-completion",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B24",
+     "expected": "automate",
+     "accept": [
+      "dispatching-parallel-agents"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "clone_product",
+     "selected": [
+      "replica-recon",
+      "reverse-engineering-saas",
+      "clone-website",
+      "replica-architect",
+      "supabase-postgres-best-practices",
+      "writing-plans",
+      "replica-build",
+      "vercel-react-best-practices",
+      "incremental-implementation"
+     ],
+     "provider_hit": true,
+     "domain_top1": "replica-recon",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B25",
+     "expected": "clone_product",
+     "accept": [
+      "clone-website",
+      "replica-recon"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "search-first",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B26",
+     "expected": "clone_product",
+     "accept": [
+      "replica-build",
+      "replica-architect"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "web-design-guidelines",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "incremental-implementation",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "frontend-design"
+     ],
+     "provider_hit": true,
+     "domain_top1": "frontend-design",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B27",
+     "expected": "design_ui",
+     "accept": [
+      "web-design-guidelines",
+      "ui-ux-pro-max"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "vercel-react-best-practices",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "web-perf",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "frontend-design",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B28",
+     "expected": "design_ui",
+     "accept": [
+      "replica-design",
+      "frontend-design"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "xlsx",
+      "analytics",
+      "supabase-postgres-best-practices",
+      "xlsx",
+      "analytics",
+      "docx",
+      "analytics",
+      "pdf",
+      "supabase-postgres-best-practices"
+     ],
+     "provider_hit": true,
+     "domain_top1": "xlsx",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B29",
+     "expected": "build_feature",
+     "accept": [
+      "supabase-postgres-best-practices",
+      "supabase"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "research",
+     "selected": [
+      "context7-cli",
+      "writing-plans",
+      "brainstorming",
+      "context7-cli",
+      "research",
+      "source-driven-development",
+      "council",
+      "doubt-driven-development",
+      "documentation-and-adrs",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": true,
+     "domain_top1": "context7-cli",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B30",
+     "expected": "research",
+     "accept": [
+      "context7-cli"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "parallel-execution-optimizer",
+      "github-actions-templates",
+      "ci-cd-and-automation",
+      "ci-cd-and-automation",
+      "github-actions-templates",
+      "mcp-builder",
+      "continuous-agent-loop",
+      "verification-before-completion",
+      "verification-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.5,
+     "unknown": false,
+     "method": "capability",
+     "id": "B31",
+     "expected": "security_audit",
+     "accept": [
+      "github-actions-hardening"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "parallel-execution-optimizer",
+      "shipping-and-launch",
+      "continuous-agent-loop",
+      "ci-cd-and-automation",
+      "mcp-builder",
+      "shipping-and-launch",
+      "continuous-agent-loop",
+      "verification-before-completion",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B32",
+     "expected": "automate",
+     "accept": [
+      "shipping-and-launch"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "incremental-implementation",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "incremental-implementation",
+      "test-driven-development",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "incremental-implementation",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B33",
+     "expected": "build_feature",
+     "accept": [
+      "test-driven-development",
+      "verification-loop"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "source-driven-development",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "finishing-a-development-branch"
+     ],
+     "provider_hit": true,
+     "domain_top1": "search-first",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B34",
+     "expected": "review_code",
+     "accept": [
+      "verification-before-completion"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "review_code",
+     "selected": [
+      "differential-review",
+      "code-review-and-quality",
+      "receiving-code-review",
+      "security-and-hardening",
+      "security-review",
+      "github-actions-hardening",
+      "verification-loop",
+      "test-driven-development",
+      "systematic-debugging",
+      "documentation-and-adrs",
+      "verification-before-completion",
+      "safety-guard"
+     ],
+     "provider_hit": false,
+     "domain_top1": "differential-review",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B35",
+     "expected": "unknown",
+     "accept": [
+      "agent-self-evaluation"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B36",
+     "expected": "build_feature",
+     "accept": [
+      "context-engineering"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "pdf",
+      "xlsx",
+      "analytics",
+      "pdf",
+      "xlsx",
+      "analytics",
+      "pdf",
+      "analytics",
+      "docx"
+     ],
+     "provider_hit": true,
+     "domain_top1": "pdf",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B37",
+     "expected": "data_analysis",
+     "accept": [
+      "pdf"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "pptx",
+      "xlsx",
+      "analytics",
+      "pptx",
+      "xlsx",
+      "analytics",
+      "pptx",
+      "analytics",
+      "docx"
+     ],
+     "provider_hit": true,
+     "domain_top1": "pptx",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B38",
+     "expected": "media_production",
+     "accept": [
+      "pptx"
+     ],
+     "domain_hit": true,
+     "arch_ok": false
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "pdf",
+      "xlsx",
+      "analytics",
+      "pdf",
+      "xlsx",
+      "analytics",
+      "pdf",
+      "analytics",
+      "docx"
+     ],
+     "provider_hit": false,
+     "domain_top1": "pdf",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B39",
+     "expected": "research",
+     "accept": [
+      "search-first",
+      "find-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "fix_bug",
+     "selected": [
+      "systematic-debugging",
+      "debugging-and-error-recovery",
+      "verification-loop",
+      "systematic-debugging",
+      "agent-introspection-debugging",
+      "debugging-and-error-recovery",
+      "test-driven-development",
+      "incremental-implementation",
+      "source-driven-development",
+      "verification-before-completion",
+      "test-driven-development",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "systematic-debugging",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B40",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "fix_bug",
+     "selected": [
+      "systematic-debugging",
+      "debugging-and-error-recovery",
+      "verification-loop",
+      "systematic-debugging",
+      "agent-introspection-debugging",
+      "debugging-and-error-recovery",
+      "test-driven-development",
+      "incremental-implementation",
+      "source-driven-development",
+      "verification-before-completion",
+      "test-driven-development",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "systematic-debugging",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B41",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "clone_product",
+     "selected": [
+      "replica-recon",
+      "reverse-engineering-saas",
+      "clone-website",
+      "replica-architect",
+      "supabase-postgres-best-practices",
+      "writing-plans",
+      "replica-build",
+      "vercel-react-best-practices",
+      "incremental-implementation"
+     ],
+     "provider_hit": false,
+     "domain_top1": "replica-recon",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B42",
+     "expected": "build_feature",
+     "accept": [
+      "copywriting",
+      "cro"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": "none",
+     "id": "B43",
+     "expected": "data_analysis",
+     "accept": [
+      "analytics"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "vercel-react-best-practices",
+      "incremental-implementation",
+      "security-review",
+      "code-review-and-quality",
+      "github-actions-hardening",
+      "verification-loop",
+      "verification-before-completion",
+      "doubt-driven-development"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.5,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B44",
+     "expected": "automate",
+     "accept": [
+      "ci-cd-and-automation",
+      "github-actions-templates"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "vercel-react-best-practices",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "web-perf",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "verification-before-completion"
+     ],
+     "provider_hit": false,
+     "domain_top1": "frontend-design",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B45",
+     "expected": "unknown",
+     "accept": [],
+     "domain_hit": false,
+     "arch_ok": false
+    }
+   ]
+  },
+  "train": {
+   "n": 30,
+   "provider_hit": 0.6,
+   "domain_hit": 0.3,
+   "arch_ok": 0.6666666666666666,
+   "unknown": 0.03333333333333333,
+   "cap_cov": 0.7,
+   "rows": [
+    {
+     "task_type": "fix_bug",
+     "selected": [
+      "systematic-debugging",
+      "debugging-and-error-recovery",
+      "verification-loop",
+      "systematic-debugging",
+      "agent-introspection-debugging",
+      "debugging-and-error-recovery",
+      "test-driven-development",
+      "incremental-implementation",
+      "source-driven-development",
+      "verification-before-completion",
+      "test-driven-development",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "systematic-debugging",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B02",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "github-actions-hardening",
+      "verification-before-completion",
+      "verification-loop",
+      "doubt-driven-development"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.5,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B03",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": "none",
+     "id": "B05",
+     "expected": "build_feature",
+     "accept": [
+      "web-perf",
+      "vercel-react-best-practices"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "docker-build-strategies",
+      "parallel-execution-optimizer",
+      "docker-compose-patterns",
+      "docker-build-strategies",
+      "docker-compose-patterns",
+      "ci-cd-and-automation",
+      "continuous-agent-loop",
+      "verification-before-completion",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "docker-build-strategies",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B06",
+     "expected": "automate",
+     "accept": [
+      "docker-build-strategies"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "media_production",
+     "selected": [
+      "style-sampling",
+      "hyperframes",
+      "hyperframes-registry",
+      "media-use",
+      "hyperframes",
+      "reverse-any-video",
+      "hyperframes-cli",
+      "reverse-any-video",
+      "style-sampling"
+     ],
+     "provider_hit": true,
+     "domain_top1": "style-sampling",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B08",
+     "expected": "media_production",
+     "accept": [
+      "hyperframes",
+      "media-use"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "media_production",
+     "selected": [
+      "style-sampling",
+      "hyperframes",
+      "hyperframes-registry",
+      "media-use",
+      "hyperframes",
+      "reverse-any-video",
+      "hyperframes-cli",
+      "reverse-any-video",
+      "style-sampling"
+     ],
+     "provider_hit": true,
+     "domain_top1": "style-sampling",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B09",
+     "expected": "media_production",
+     "accept": [
+      "hyperframes-cli",
+      "hyperframes"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "xlsx",
+      "analytics",
+      "supabase-postgres-best-practices",
+      "xlsx",
+      "analytics",
+      "docx",
+      "xlsx",
+      "analytics",
+      "pdf"
+     ],
+     "provider_hit": true,
+     "domain_top1": "xlsx",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B11",
+     "expected": "data_analysis",
+     "accept": [
+      "xlsx"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B12",
+     "expected": "build_feature",
+     "accept": [
+      "copywriting"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "research",
+     "selected": [
+      "writing-plans",
+      "brainstorming",
+      "siie",
+      "research",
+      "context7-cli",
+      "council",
+      "doubt-driven-development",
+      "council",
+      "research",
+      "persistent-memory",
+      "autonomous-execution",
+      "siie"
+     ],
+     "provider_hit": true,
+     "domain_top1": "research",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B14",
+     "expected": "research",
+     "accept": [
+      "research"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "review_code",
+     "selected": [
+      "differential-review",
+      "code-review-and-quality",
+      "receiving-code-review",
+      "security-and-hardening",
+      "security-review",
+      "github-actions-hardening",
+      "verification-loop",
+      "test-driven-development",
+      "systematic-debugging",
+      "documentation-and-adrs",
+      "verification-before-completion",
+      "safety-guard"
+     ],
+     "provider_hit": false,
+     "domain_top1": "differential-review",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B15",
+     "expected": "review_code",
+     "accept": [
+      "improve-codebase-architecture"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "security_audit",
+     "selected": [
+      "security-and-hardening",
+      "fp-check",
+      "differential-review",
+      "security-review",
+      "fp-check",
+      "github-actions-hardening",
+      "fp-check",
+      "verification-before-completion",
+      "verification-loop",
+      "safety-guard",
+      "documentation-and-adrs",
+      "caveman"
+     ],
+     "provider_hit": true,
+     "domain_top1": "security-and-hardening",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B17",
+     "expected": "security_audit",
+     "accept": [
+      "security-and-hardening"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B18",
+     "expected": "build_feature",
+     "accept": [
+      "mcp-builder"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "memory_task",
+     "selected": [
+      "persistent-memory",
+      "siie",
+      "autonomous-execution",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": true,
+     "domain_top1": "persistent-memory",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B20",
+     "expected": "memory_task",
+     "accept": [
+      "persistent-memory"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "skill_evolution",
+     "selected": [
+      "siie",
+      "skill-doctor",
+      "find-skills",
+      "find-skills",
+      "siie",
+      "search-first",
+      "agent-architecture-audit",
+      "security-and-hardening",
+      "github-actions-hardening",
+      "verification-loop",
+      "autonomous-execution",
+      "verification-before-completion",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": true,
+     "domain_top1": "skill-doctor",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B21",
+     "expected": "skill_evolution",
+     "accept": [
+      "find-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "skill_evolution",
+     "selected": [
+      "siie",
+      "skill-doctor",
+      "find-skills",
+      "find-skills",
+      "siie",
+      "search-first",
+      "agent-architecture-audit",
+      "security-and-hardening",
+      "github-actions-hardening",
+      "verification-loop",
+      "autonomous-execution",
+      "verification-before-completion",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": false,
+     "domain_top1": "skill-doctor",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B23",
+     "expected": "skill_evolution",
+     "accept": [
+      "skill-creator",
+      "writing-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "parallel-execution-optimizer",
+      "dispatching-parallel-agents",
+      "council",
+      "ci-cd-and-automation",
+      "parallel-execution-optimizer",
+      "dispatching-parallel-agents",
+      "continuous-agent-loop",
+      "verification-before-completion",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B24",
+     "expected": "automate",
+     "accept": [
+      "dispatching-parallel-agents"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "search-first",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B26",
+     "expected": "clone_product",
+     "accept": [
+      "replica-build",
+      "replica-architect"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "web-design-guidelines",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "incremental-implementation",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "frontend-design"
+     ],
+     "provider_hit": true,
+     "domain_top1": "frontend-design",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B27",
+     "expected": "design_ui",
+     "accept": [
+      "web-design-guidelines",
+      "ui-ux-pro-max"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "xlsx",
+      "analytics",
+      "supabase-postgres-best-practices",
+      "xlsx",
+      "analytics",
+      "docx",
+      "analytics",
+      "pdf",
+      "supabase-postgres-best-practices"
+     ],
+     "provider_hit": true,
+     "domain_top1": "xlsx",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B29",
+     "expected": "build_feature",
+     "accept": [
+      "supabase-postgres-best-practices",
+      "supabase"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "research",
+     "selected": [
+      "context7-cli",
+      "writing-plans",
+      "brainstorming",
+      "context7-cli",
+      "research",
+      "source-driven-development",
+      "council",
+      "doubt-driven-development",
+      "documentation-and-adrs",
+      "persistent-memory",
+      "siie",
+      "autonomous-execution"
+     ],
+     "provider_hit": true,
+     "domain_top1": "context7-cli",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B30",
+     "expected": "research",
+     "accept": [
+      "context7-cli"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "parallel-execution-optimizer",
+      "shipping-and-launch",
+      "continuous-agent-loop",
+      "ci-cd-and-automation",
+      "mcp-builder",
+      "shipping-and-launch",
+      "continuous-agent-loop",
+      "verification-before-completion",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B32",
+     "expected": "automate",
+     "accept": [
+      "shipping-and-launch"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "incremental-implementation",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "incremental-implementation",
+      "test-driven-development",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "incremental-implementation",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B33",
+     "expected": "build_feature",
+     "accept": [
+      "test-driven-development",
+      "verification-loop"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "review_code",
+     "selected": [
+      "differential-review",
+      "code-review-and-quality",
+      "receiving-code-review",
+      "security-and-hardening",
+      "security-review",
+      "github-actions-hardening",
+      "verification-loop",
+      "test-driven-development",
+      "systematic-debugging",
+      "documentation-and-adrs",
+      "verification-before-completion",
+      "safety-guard"
+     ],
+     "provider_hit": false,
+     "domain_top1": "differential-review",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B35",
+     "expected": "unknown",
+     "accept": [
+      "agent-self-evaluation"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B36",
+     "expected": "build_feature",
+     "accept": [
+      "context-engineering"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "pptx",
+      "xlsx",
+      "analytics",
+      "pptx",
+      "xlsx",
+      "analytics",
+      "pptx",
+      "analytics",
+      "docx"
+     ],
+     "provider_hit": true,
+     "domain_top1": "pptx",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B38",
+     "expected": "media_production",
+     "accept": [
+      "pptx"
+     ],
+     "domain_hit": true,
+     "arch_ok": false
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "pdf",
+      "xlsx",
+      "analytics",
+      "pdf",
+      "xlsx",
+      "analytics",
+      "pdf",
+      "analytics",
+      "docx"
+     ],
+     "provider_hit": false,
+     "domain_top1": "pdf",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B39",
+     "expected": "research",
+     "accept": [
+      "search-first",
+      "find-skills"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "fix_bug",
+     "selected": [
+      "systematic-debugging",
+      "debugging-and-error-recovery",
+      "verification-loop",
+      "systematic-debugging",
+      "agent-introspection-debugging",
+      "debugging-and-error-recovery",
+      "test-driven-development",
+      "incremental-implementation",
+      "source-driven-development",
+      "verification-before-completion",
+      "test-driven-development",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "systematic-debugging",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B41",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "clone_product",
+     "selected": [
+      "replica-recon",
+      "reverse-engineering-saas",
+      "clone-website",
+      "replica-architect",
+      "supabase-postgres-best-practices",
+      "writing-plans",
+      "replica-build",
+      "vercel-react-best-practices",
+      "incremental-implementation"
+     ],
+     "provider_hit": false,
+     "domain_top1": "replica-recon",
+     "cap_cov": 0.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B42",
+     "expected": "build_feature",
+     "accept": [
+      "copywriting",
+      "cro"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "vercel-react-best-practices",
+      "incremental-implementation",
+      "security-review",
+      "code-review-and-quality",
+      "github-actions-hardening",
+      "verification-loop",
+      "verification-before-completion",
+      "doubt-driven-development"
+     ],
+     "provider_hit": false,
+     "domain_top1": "search-first",
+     "cap_cov": 0.5,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B44",
+     "expected": "automate",
+     "accept": [
+      "ci-cd-and-automation",
+      "github-actions-templates"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "vercel-react-best-practices",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "web-perf",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "verification-before-completion"
+     ],
+     "provider_hit": false,
+     "domain_top1": "frontend-design",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B45",
+     "expected": "unknown",
+     "accept": [],
+     "domain_hit": false,
+     "arch_ok": false
+    }
+   ]
+  },
+  "test": {
+   "n": 15,
+   "provider_hit": 0.8,
+   "domain_hit": 0.5333333333333333,
+   "arch_ok": 0.7333333333333333,
+   "unknown": 0.13333333333333333,
+   "cap_cov": 0.8,
+   "rows": [
+    {
+     "task_type": "review_code",
+     "selected": [
+      "differential-review",
+      "code-review-and-quality",
+      "security-review",
+      "security-and-hardening",
+      "security-review",
+      "github-actions-hardening",
+      "verification-loop",
+      "test-driven-development",
+      "systematic-debugging",
+      "fp-check",
+      "documentation-and-adrs",
+      "verification-before-completion"
+     ],
+     "provider_hit": true,
+     "domain_top1": "differential-review",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B01",
+     "expected": "review_code",
+     "accept": [
+      "security-review",
+      "differential-review"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "incremental-implementation",
+      "search-first",
+      "find-skills",
+      "council",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "incremental-implementation",
+      "test-driven-development",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "continuous-agent-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "incremental-implementation",
+     "cap_cov": 0.5,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B04",
+     "expected": "build_feature",
+     "accept": [
+      "incremental-implementation",
+      "frontend-design"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "docker-compose-patterns",
+      "parallel-execution-optimizer",
+      "docker-build-strategies",
+      "docker-compose-patterns",
+      "docker-build-strategies",
+      "ci-cd-and-automation",
+      "continuous-agent-loop",
+      "verification-before-completion",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "docker-compose-patterns",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B07",
+     "expected": "automate",
+     "accept": [
+      "docker-compose-patterns"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "analytics",
+      "xlsx",
+      "supabase-postgres-best-practices",
+      "analytics",
+      "xlsx",
+      "docx",
+      "analytics",
+      "pdf",
+      "pptx"
+     ],
+     "provider_hit": true,
+     "domain_top1": "analytics",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B10",
+     "expected": "data_analysis",
+     "accept": [
+      "xlsx"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "seo-audit",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "web-design-guidelines"
+     ],
+     "provider_hit": true,
+     "domain_top1": "search-first",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B13",
+     "expected": "build_feature",
+     "accept": [
+      "seo-audit",
+      "schema"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "security_audit",
+     "selected": [
+      "security-and-hardening",
+      "security-review",
+      "github-actions-hardening",
+      "security-review",
+      "fp-check",
+      "security-and-hardening",
+      "fp-check",
+      "verification-before-completion",
+      "security-and-hardening",
+      "safety-guard",
+      "documentation-and-adrs",
+      "caveman"
+     ],
+     "provider_hit": true,
+     "domain_top1": "security-and-hardening",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "disambiguated",
+     "id": "B16",
+     "expected": "security_audit",
+     "accept": [
+      "security-review",
+      "security-and-hardening"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "spec-driven-development"
+     ],
+     "provider_hit": false,
+     "domain_top1": null,
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": "none",
+     "id": "B19",
+     "expected": "unknown",
+     "accept": [
+      "documentation-and-adrs"
+     ],
+     "domain_hit": false,
+     "arch_ok": true
+    },
+    {
+     "task_type": "research",
+     "selected": [
+      "writing-plans",
+      "brainstorming",
+      "siie",
+      "research",
+      "context7-cli",
+      "council",
+      "doubt-driven-development",
+      "council",
+      "research",
+      "persistent-memory",
+      "autonomous-execution",
+      "siie"
+     ],
+     "provider_hit": true,
+     "domain_top1": "research",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B22",
+     "expected": "skill_evolution",
+     "accept": [
+      "siie"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "clone_product",
+     "selected": [
+      "replica-recon",
+      "reverse-engineering-saas",
+      "clone-website",
+      "replica-architect",
+      "supabase-postgres-best-practices",
+      "writing-plans",
+      "replica-build",
+      "vercel-react-best-practices",
+      "incremental-implementation"
+     ],
+     "provider_hit": true,
+     "domain_top1": "replica-recon",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B25",
+     "expected": "clone_product",
+     "accept": [
+      "clone-website",
+      "replica-recon"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "design_ui",
+     "selected": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "vercel-react-best-practices",
+      "vercel-react-best-practices",
+      "frontend-design",
+      "web-perf",
+      "web-design-guidelines",
+      "ui-ux-pro-max",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "frontend-design",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B28",
+     "expected": "design_ui",
+     "accept": [
+      "replica-design",
+      "frontend-design"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "automate",
+     "selected": [
+      "parallel-execution-optimizer",
+      "github-actions-templates",
+      "ci-cd-and-automation",
+      "ci-cd-and-automation",
+      "github-actions-templates",
+      "mcp-builder",
+      "continuous-agent-loop",
+      "verification-before-completion",
+      "verification-loop"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.5,
+     "unknown": false,
+     "method": "capability",
+     "id": "B31",
+     "expected": "security_audit",
+     "accept": [
+      "github-actions-hardening"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "build_feature",
+     "selected": [
+      "writing-plans",
+      "spec-driven-development",
+      "constraint-driven-development",
+      "search-first",
+      "find-skills",
+      "source-driven-development",
+      "supabase-postgres-best-practices",
+      "replica-architect",
+      "test-driven-development",
+      "incremental-implementation",
+      "verification-loop",
+      "security-review",
+      "code-review-and-quality",
+      "differential-review",
+      "verification-before-completion",
+      "verification-loop",
+      "finishing-a-development-branch"
+     ],
+     "provider_hit": true,
+     "domain_top1": "search-first",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "semantic",
+     "id": "B34",
+     "expected": "review_code",
+     "accept": [
+      "verification-before-completion"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    },
+    {
+     "task_type": "data_analysis",
+     "selected": [
+      "pdf",
+      "xlsx",
+      "analytics",
+      "pdf",
+      "xlsx",
+      "analytics",
+      "pdf",
+      "analytics",
+      "docx"
+     ],
+     "provider_hit": true,
+     "domain_top1": "pdf",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "capability",
+     "id": "B37",
+     "expected": "data_analysis",
+     "accept": [
+      "pdf"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "fix_bug",
+     "selected": [
+      "systematic-debugging",
+      "debugging-and-error-recovery",
+      "verification-loop",
+      "systematic-debugging",
+      "agent-introspection-debugging",
+      "debugging-and-error-recovery",
+      "test-driven-development",
+      "incremental-implementation",
+      "source-driven-development",
+      "verification-before-completion",
+      "test-driven-development",
+      "verification-loop"
+     ],
+     "provider_hit": true,
+     "domain_top1": "systematic-debugging",
+     "cap_cov": 1.0,
+     "unknown": false,
+     "method": "keyword",
+     "id": "B40",
+     "expected": "fix_bug",
+     "accept": [
+      "systematic-debugging",
+      "debugging-and-error-recovery"
+     ],
+     "domain_hit": true,
+     "arch_ok": true
+    },
+    {
+     "task_type": "unknown",
+     "selected": [
+      "siie",
+      "autonomous-execution",
+      "parallel-execution-optimizer"
+     ],
+     "provider_hit": false,
+     "domain_top1": "parallel-execution-optimizer",
+     "cap_cov": 0.0,
+     "unknown": true,
+     "method": "none",
+     "id": "B43",
+     "expected": "data_analysis",
+     "accept": [
+      "analytics"
+     ],
+     "domain_hit": false,
+     "arch_ok": false
+    }
+   ]
+  }
+ }
+}

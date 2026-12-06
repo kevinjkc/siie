@@ -1,0 +1,91 @@
+{
+  "schema": "siie.workflow/1",
+  "version": 1,
+  "name": "clone_product",
+  "objective": "Reverse-engineer a product into a rebuild plan",
+  "context": "generated from archetype 'clone_product' for request: Reverse-engineer a product into a rebuild plan",
+  "prerequisites": [],
+  "skills": [
+    "clone-website",
+    "incremental-implementation",
+    "replica-architect",
+    "replica-build",
+    "replica-recon",
+    "reverse-engineering-saas",
+    "supabase-postgres-best-practices",
+    "vercel-react-best-practices"
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Map screens, flows and data model",
+      "capabilities": [
+        "clone_re",
+        "browser"
+      ],
+      "skills": [
+        "replica-recon",
+        "reverse-engineering-saas"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "risk_class": "A",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S2",
+      "goal": "Design the stack and schema",
+      "capabilities": [
+        "architecture",
+        "spec"
+      ],
+      "skills": [
+        "replica-architect",
+        "supabase-postgres-best-practices"
+      ],
+      "depends_on": [
+        "S1"
+      ],
+      "parallel": false,
+      "risk_class": "A",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S3",
+      "goal": "Rebuild as a thin vertical slice",
+      "capabilities": [
+        "code_impl",
+        "frontend"
+      ],
+      "skills": [
+        "replica-build",
+        "vercel-react-best-practices"
+      ],
+      "depends_on": [
+        "S2"
+      ],
+      "parallel": false,
+      "risk_class": "B",
+      "check": "answer only when this step's output is observable"
+    }
+  ],
+  "decisions": [
+    "Stop and re-plan after two failures on the same step",
+    "Native tool wins when it closes the step"
+  ],
+  "error_handling": [
+    "preserve completed step outputs",
+    "record cause in telemetry",
+    "do not repeat an identical attempt"
+  ],
+  "done_criteria": [
+    "every step has observable output",
+    "no uncovered capability remains for a must-have step"
+  ],
+  "tests": [
+    "dry-run against a second request of the same archetype"
+  ],
+  "created_from_runs": 0,
+  "status": "template",
+  "workflow_id": "75ccd8884c0f"
+}

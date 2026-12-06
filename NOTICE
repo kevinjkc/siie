@@ -1,0 +1,13 @@
+SIEE — Skill Intelligence and Evolution Engine
+Copyright (c) 2026 Kevin Richard Jose Vilarim Cavalcanti
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The distributed SIEE bundle contains original source code, data, workflows and
+documentation authored by the copyright holder. It does not bundle third-party
+source code.
+
+Python (PSF License) is used as an external runtime. GitHub Actions
+(actions/checkout, actions/setup-python) are used only by the CI workflow and are
+not part of the distributed software. Skill names referenced in registry and
+curation data are factual identifiers; their implementations are not included.

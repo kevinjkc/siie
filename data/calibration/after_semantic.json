@@ -1,0 +1,1475 @@
+{
+ "schema": "siie.calibration/1",
+ "engine": "1.5.0-sem",
+ "dataset": "benchmark_routing.json",
+ "all": {
+  "n": 45,
+  "hit1": 0.2,
+  "hit3": 0.3333333333333333,
+  "cap_recall": 0.4222222222222222,
+  "unknown_rate": 0.15555555555555556,
+  "archetype_acc": 0.4222222222222222,
+  "rows": [
+   {
+    "id": "B01",
+    "task_type": "review_code",
+    "expected": "review_code",
+    "first": "differential-review",
+    "top3": [
+     "differential-review",
+     "code-review-and-quality",
+     "security-review"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B02",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B03",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 0.5,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B04",
+    "task_type": "build_feature",
+    "expected": "build_feature",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.5,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B05",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B06",
+    "task_type": "media_production",
+    "expected": "automate",
+    "first": "style-sampling",
+    "top3": [
+     "style-sampling",
+     "hyperframes",
+     "hyperframes-registry"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B07",
+    "task_type": "data_analysis",
+    "expected": "automate",
+    "first": "xlsx",
+    "top3": [
+     "xlsx",
+     "analytics",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "capability"
+   },
+   {
+    "id": "B08",
+    "task_type": "media_production",
+    "expected": "media_production",
+    "first": "style-sampling",
+    "top3": [
+     "style-sampling",
+     "hyperframes",
+     "hyperframes-registry"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B09",
+    "task_type": "media_production",
+    "expected": "media_production",
+    "first": "style-sampling",
+    "top3": [
+     "style-sampling",
+     "hyperframes",
+     "hyperframes-registry"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B10",
+    "task_type": "data_analysis",
+    "expected": "data_analysis",
+    "first": "analytics",
+    "top3": [
+     "analytics",
+     "xlsx",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B11",
+    "task_type": "design_ui",
+    "expected": "data_analysis",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B12",
+    "task_type": "design_ui",
+    "expected": "build_feature",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B13",
+    "task_type": "data_analysis",
+    "expected": "build_feature",
+    "first": "analytics",
+    "top3": [
+     "analytics",
+     "xlsx",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B14",
+    "task_type": "unknown",
+    "expected": "research",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B15",
+    "task_type": "review_code",
+    "expected": "review_code",
+    "first": "differential-review",
+    "top3": [
+     "differential-review",
+     "code-review-and-quality",
+     "receiving-code-review"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B16",
+    "task_type": "review_code",
+    "expected": "security_audit",
+    "first": "differential-review",
+    "top3": [
+     "differential-review",
+     "code-review-and-quality",
+     "security-review"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B17",
+    "task_type": "security_audit",
+    "expected": "security_audit",
+    "first": "security-and-hardening",
+    "top3": [
+     "security-and-hardening",
+     "fp-check",
+     "differential-review"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B18",
+    "task_type": "build_feature",
+    "expected": "build_feature",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B19",
+    "task_type": "unknown",
+    "expected": "unknown",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "spec-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B20",
+    "task_type": "memory_task",
+    "expected": "memory_task",
+    "first": "persistent-memory",
+    "top3": [
+     "persistent-memory",
+     "siie",
+     "autonomous-execution"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B21",
+    "task_type": "skill_evolution",
+    "expected": "skill_evolution",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "skill-doctor",
+     "find-skills"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B22",
+    "task_type": "research",
+    "expected": "skill_evolution",
+    "first": "council",
+    "top3": [
+     "council",
+     "search-first",
+     "research"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B23",
+    "task_type": "skill_evolution",
+    "expected": "skill_evolution",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "skill-doctor",
+     "find-skills"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B24",
+    "task_type": "research",
+    "expected": "automate",
+    "first": "research",
+    "top3": [
+     "research",
+     "council",
+     "context7-cli"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B25",
+    "task_type": "clone_product",
+    "expected": "clone_product",
+    "first": "replica-recon",
+    "top3": [
+     "replica-recon",
+     "reverse-engineering-saas",
+     "clone-website"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B26",
+    "task_type": "build_feature",
+    "expected": "clone_product",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B27",
+    "task_type": "review_code",
+    "expected": "design_ui",
+    "first": "differential-review",
+    "top3": [
+     "differential-review",
+     "code-review-and-quality",
+     "receiving-code-review"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B28",
+    "task_type": "design_ui",
+    "expected": "design_ui",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B29",
+    "task_type": "data_analysis",
+    "expected": "build_feature",
+    "first": "xlsx",
+    "top3": [
+     "xlsx",
+     "analytics",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "capability"
+   },
+   {
+    "id": "B30",
+    "task_type": "unknown",
+    "expected": "research",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B31",
+    "task_type": "unknown",
+    "expected": "security_audit",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B32",
+    "task_type": "security_audit",
+    "expected": "automate",
+    "first": "security-and-hardening",
+    "top3": [
+     "security-and-hardening",
+     "fp-check",
+     "differential-review"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B33",
+    "task_type": "automate",
+    "expected": "build_feature",
+    "first": "continuous-agent-loop",
+    "top3": [
+     "continuous-agent-loop",
+     "agent-browser",
+     "continuous-agent-loop"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B34",
+    "task_type": "build_feature",
+    "expected": "review_code",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B35",
+    "task_type": "review_code",
+    "expected": "unknown",
+    "first": "differential-review",
+    "top3": [
+     "differential-review",
+     "code-review-and-quality",
+     "receiving-code-review"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B36",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B37",
+    "task_type": "data_analysis",
+    "expected": "data_analysis",
+    "first": "xlsx",
+    "top3": [
+     "xlsx",
+     "analytics",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "capability"
+   },
+   {
+    "id": "B38",
+    "task_type": "data_analysis",
+    "expected": "media_production",
+    "first": "xlsx",
+    "top3": [
+     "xlsx",
+     "analytics",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "capability"
+   },
+   {
+    "id": "B39",
+    "task_type": "data_analysis",
+    "expected": "research",
+    "first": "xlsx",
+    "top3": [
+     "xlsx",
+     "analytics",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "capability"
+   },
+   {
+    "id": "B40",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B41",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B42",
+    "task_type": "clone_product",
+    "expected": "build_feature",
+    "first": "replica-recon",
+    "top3": [
+     "replica-recon",
+     "reverse-engineering-saas",
+     "clone-website"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B43",
+    "task_type": "unknown",
+    "expected": "data_analysis",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B44",
+    "task_type": "build_feature",
+    "expected": "automate",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B45",
+    "task_type": "design_ui",
+    "expected": "unknown",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "capability"
+   }
+  ]
+ },
+ "train": {
+  "n": 30,
+  "hit1": 0.16666666666666666,
+  "hit3": 0.3,
+  "cap_recall": 0.38333333333333336,
+  "unknown_rate": 0.13333333333333333,
+  "archetype_acc": 0.36666666666666664,
+  "rows": [
+   {
+    "id": "B02",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B03",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 0.5,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B05",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B06",
+    "task_type": "media_production",
+    "expected": "automate",
+    "first": "style-sampling",
+    "top3": [
+     "style-sampling",
+     "hyperframes",
+     "hyperframes-registry"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B08",
+    "task_type": "media_production",
+    "expected": "media_production",
+    "first": "style-sampling",
+    "top3": [
+     "style-sampling",
+     "hyperframes",
+     "hyperframes-registry"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B09",
+    "task_type": "media_production",
+    "expected": "media_production",
+    "first": "style-sampling",
+    "top3": [
+     "style-sampling",
+     "hyperframes",
+     "hyperframes-registry"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B11",
+    "task_type": "design_ui",
+    "expected": "data_analysis",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B12",
+    "task_type": "design_ui",
+    "expected": "build_feature",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B14",
+    "task_type": "unknown",
+    "expected": "research",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B15",
+    "task_type": "review_code",
+    "expected": "review_code",
+    "first": "differential-review",
+    "top3": [
+     "differential-review",
+     "code-review-and-quality",
+     "receiving-code-review"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B17",
+    "task_type": "security_audit",
+    "expected": "security_audit",
+    "first": "security-and-hardening",
+    "top3": [
+     "security-and-hardening",
+     "fp-check",
+     "differential-review"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B18",
+    "task_type": "build_feature",
+    "expected": "build_feature",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B20",
+    "task_type": "memory_task",
+    "expected": "memory_task",
+    "first": "persistent-memory",
+    "top3": [
+     "persistent-memory",
+     "siie",
+     "autonomous-execution"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B21",
+    "task_type": "skill_evolution",
+    "expected": "skill_evolution",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "skill-doctor",
+     "find-skills"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B23",
+    "task_type": "skill_evolution",
+    "expected": "skill_evolution",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "skill-doctor",
+     "find-skills"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B24",
+    "task_type": "research",
+    "expected": "automate",
+    "first": "research",
+    "top3": [
+     "research",
+     "council",
+     "context7-cli"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B26",
+    "task_type": "build_feature",
+    "expected": "clone_product",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B27",
+    "task_type": "review_code",
+    "expected": "design_ui",
+    "first": "differential-review",
+    "top3": [
+     "differential-review",
+     "code-review-and-quality",
+     "receiving-code-review"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B29",
+    "task_type": "data_analysis",
+    "expected": "build_feature",
+    "first": "xlsx",
+    "top3": [
+     "xlsx",
+     "analytics",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "capability"
+   },
+   {
+    "id": "B30",
+    "task_type": "unknown",
+    "expected": "research",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B32",
+    "task_type": "security_audit",
+    "expected": "automate",
+    "first": "security-and-hardening",
+    "top3": [
+     "security-and-hardening",
+     "fp-check",
+     "differential-review"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B33",
+    "task_type": "automate",
+    "expected": "build_feature",
+    "first": "continuous-agent-loop",
+    "top3": [
+     "continuous-agent-loop",
+     "agent-browser",
+     "continuous-agent-loop"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B35",
+    "task_type": "review_code",
+    "expected": "unknown",
+    "first": "differential-review",
+    "top3": [
+     "differential-review",
+     "code-review-and-quality",
+     "receiving-code-review"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B36",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B38",
+    "task_type": "data_analysis",
+    "expected": "media_production",
+    "first": "xlsx",
+    "top3": [
+     "xlsx",
+     "analytics",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "capability"
+   },
+   {
+    "id": "B39",
+    "task_type": "data_analysis",
+    "expected": "research",
+    "first": "xlsx",
+    "top3": [
+     "xlsx",
+     "analytics",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "capability"
+   },
+   {
+    "id": "B41",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B42",
+    "task_type": "clone_product",
+    "expected": "build_feature",
+    "first": "replica-recon",
+    "top3": [
+     "replica-recon",
+     "reverse-engineering-saas",
+     "clone-website"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B44",
+    "task_type": "build_feature",
+    "expected": "automate",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B45",
+    "task_type": "design_ui",
+    "expected": "unknown",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "capability"
+   }
+  ]
+ },
+ "test": {
+  "n": 15,
+  "hit1": 0.26666666666666666,
+  "hit3": 0.4,
+  "cap_recall": 0.5,
+  "unknown_rate": 0.2,
+  "archetype_acc": 0.5333333333333333,
+  "rows": [
+   {
+    "id": "B01",
+    "task_type": "review_code",
+    "expected": "review_code",
+    "first": "differential-review",
+    "top3": [
+     "differential-review",
+     "code-review-and-quality",
+     "security-review"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B04",
+    "task_type": "build_feature",
+    "expected": "build_feature",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.5,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B07",
+    "task_type": "data_analysis",
+    "expected": "automate",
+    "first": "xlsx",
+    "top3": [
+     "xlsx",
+     "analytics",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "capability"
+   },
+   {
+    "id": "B10",
+    "task_type": "data_analysis",
+    "expected": "data_analysis",
+    "first": "analytics",
+    "top3": [
+     "analytics",
+     "xlsx",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B13",
+    "task_type": "data_analysis",
+    "expected": "build_feature",
+    "first": "analytics",
+    "top3": [
+     "analytics",
+     "xlsx",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B16",
+    "task_type": "review_code",
+    "expected": "security_audit",
+    "first": "differential-review",
+    "top3": [
+     "differential-review",
+     "code-review-and-quality",
+     "security-review"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B19",
+    "task_type": "unknown",
+    "expected": "unknown",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "spec-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B22",
+    "task_type": "research",
+    "expected": "skill_evolution",
+    "first": "council",
+    "top3": [
+     "council",
+     "search-first",
+     "research"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B25",
+    "task_type": "clone_product",
+    "expected": "clone_product",
+    "first": "replica-recon",
+    "top3": [
+     "replica-recon",
+     "reverse-engineering-saas",
+     "clone-website"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B28",
+    "task_type": "design_ui",
+    "expected": "design_ui",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B31",
+    "task_type": "unknown",
+    "expected": "security_audit",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   },
+   {
+    "id": "B34",
+    "task_type": "build_feature",
+    "expected": "review_code",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "semantic"
+   },
+   {
+    "id": "B37",
+    "task_type": "data_analysis",
+    "expected": "data_analysis",
+    "first": "xlsx",
+    "top3": [
+     "xlsx",
+     "analytics",
+     "supabase-postgres-best-practices"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false,
+    "method": "capability"
+   },
+   {
+    "id": "B40",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false,
+    "method": "keyword"
+   },
+   {
+    "id": "B43",
+    "task_type": "unknown",
+    "expected": "data_analysis",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true,
+    "method": "none"
+   }
+  ]
+ }
+}

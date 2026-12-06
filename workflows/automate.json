@@ -1,0 +1,88 @@
+{
+  "schema": "siie.workflow/1",
+  "version": 1,
+  "name": "automate",
+  "objective": "Automate a recurring or triggered process",
+  "context": "generated from archetype 'automate' for request: Automate a recurring or triggered process",
+  "prerequisites": [],
+  "skills": [
+    "agent-browser",
+    "continuous-agent-loop",
+    "systematic-debugging",
+    "test-driven-development",
+    "verification-loop"
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Define trigger, idempotency and failure path",
+      "capabilities": [
+        "automation",
+        "planning"
+      ],
+      "skills": [
+        "continuous-agent-loop",
+        "agent-browser"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "risk_class": "B",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S2",
+      "goal": "Implement the automation with guardrails",
+      "capabilities": [
+        "automation",
+        "api"
+      ],
+      "skills": [
+        "continuous-agent-loop",
+        "agent-browser"
+      ],
+      "depends_on": [
+        "S1"
+      ],
+      "parallel": false,
+      "risk_class": "B",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S3",
+      "goal": "Test failure and recovery paths",
+      "capabilities": [
+        "testing",
+        "verification"
+      ],
+      "skills": [
+        "verification-loop",
+        "systematic-debugging"
+      ],
+      "depends_on": [
+        "S2"
+      ],
+      "parallel": false,
+      "risk_class": "B",
+      "check": "answer only when this step's output is observable"
+    }
+  ],
+  "decisions": [
+    "Stop and re-plan after two failures on the same step",
+    "Native tool wins when it closes the step"
+  ],
+  "error_handling": [
+    "preserve completed step outputs",
+    "record cause in telemetry",
+    "do not repeat an identical attempt"
+  ],
+  "done_criteria": [
+    "every step has observable output",
+    "no uncovered capability remains for a must-have step"
+  ],
+  "tests": [
+    "dry-run against a second request of the same archetype"
+  ],
+  "created_from_runs": 0,
+  "status": "template",
+  "workflow_id": "a4687916b277"
+}

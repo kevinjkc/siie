@@ -1,0 +1,861 @@
+{
+  "_schema": "siie.curation/1",
+  "siie": {
+    "category": "meta",
+    "capabilities": [
+      "skill_mgmt",
+      "planning",
+      "orchestration",
+      "verification",
+      "memory",
+      "discovery"
+    ],
+    "inputs": "natural-language request or explicit command",
+    "outputs": "registry, plan JSON, graph, telemetry",
+    "evidence": "validated",
+    "risk": "low",
+    "deps": [
+      "python"
+    ],
+    "limitations": "routing is keyword/archetype based; no semantic embeddings",
+    "complements": [
+      "autonomous-execution",
+      "persistent-memory",
+      "skill-creator"
+    ]
+  },
+  "autonomous-execution": {
+    "category": "meta",
+    "capabilities": [
+      "planning",
+      "verification",
+      "orchestration",
+      "memory"
+    ],
+    "inputs": "task",
+    "outputs": "verified result",
+    "evidence": "validated",
+    "risk": "low",
+    "limitations": "protocol only; depends on agent discipline"
+  },
+  "persistent-memory": {
+    "category": "meta",
+    "capabilities": [
+      "memory",
+      "retrieval",
+      "knowledge_graph"
+    ],
+    "inputs": "task keywords or lesson",
+    "outputs": "vault entries",
+    "evidence": "validated",
+    "risk": "low",
+    "deps": [],
+    "limitations": "no automatic recall hook"
+  },
+  "find-skills": {
+    "category": "meta",
+    "capabilities": [
+      "discovery",
+      "skill_mgmt"
+    ],
+    "evidence": "tested",
+    "risk": "low",
+    "deps": [
+      "node",
+      "network"
+    ],
+    "complements": [
+      "siie"
+    ]
+  },
+  "skill-creator": {
+    "category": "meta",
+    "capabilities": [
+      "skill_mgmt",
+      "writing"
+    ],
+    "evidence": "documented",
+    "risk": "low",
+    "complements": [
+      "siie",
+      "writing-skills"
+    ]
+  },
+  "writing-skills": {
+    "category": "meta",
+    "capabilities": [
+      "skill_mgmt",
+      "writing"
+    ],
+    "evidence": "documented",
+    "risk": "low"
+  },
+  "skill-doctor": {
+    "category": "meta",
+    "capabilities": [
+      "agent_eval",
+      "skill_mgmt"
+    ],
+    "evidence": "documented",
+    "risk": "low"
+  },
+  "ui-ux-pro-max": {
+    "category": "design",
+    "capabilities": [
+      "ui_ux"
+    ],
+    "evidence": "tested",
+    "risk": "low",
+    "deps": [
+      "python"
+    ],
+    "limitations": "local CSV data only; script tested manually"
+  },
+  "frontend-design": {
+    "category": "design",
+    "capabilities": [
+      "ui_ux",
+      "frontend"
+    ],
+    "risk": "low"
+  },
+  "vercel-react-best-practices": {
+    "category": "frontend",
+    "capabilities": [
+      "frontend",
+      "code_impl"
+    ],
+    "risk": "low"
+  },
+  "web-design-guidelines": {
+    "category": "design",
+    "capabilities": [
+      "ui_ux",
+      "verification"
+    ],
+    "risk": "low"
+  },
+  "web-perf": {
+    "category": "performance",
+    "capabilities": [
+      "frontend",
+      "observability"
+    ],
+    "risk": "low",
+    "deps": [
+      "browser",
+      "network"
+    ]
+  },
+  "seo-audit": {
+    "category": "marketing",
+    "capabilities": [
+      "seo",
+      "research"
+    ],
+    "risk": "low",
+    "deps": [
+      "network"
+    ]
+  },
+  "ai-seo": {
+    "category": "marketing",
+    "capabilities": [
+      "seo",
+      "marketing"
+    ],
+    "risk": "low"
+  },
+  "programmatic-seo": {
+    "category": "marketing",
+    "capabilities": [
+      "seo",
+      "writing"
+    ],
+    "risk": "low"
+  },
+  "schema": {
+    "category": "marketing",
+    "capabilities": [
+      "seo"
+    ],
+    "risk": "low"
+  },
+  "analytics": {
+    "category": "data",
+    "capabilities": [
+      "data_analysis"
+    ],
+    "risk": "low"
+  },
+  "copywriting": {
+    "category": "writing",
+    "capabilities": [
+      "writing",
+      "marketing"
+    ],
+    "risk": "low"
+  },
+  "content-strategy": {
+    "category": "writing",
+    "capabilities": [
+      "marketing",
+      "writing"
+    ],
+    "risk": "low"
+  },
+  "cro": {
+    "category": "marketing",
+    "capabilities": [
+      "marketing"
+    ],
+    "risk": "low"
+  },
+  "brainstorming": {
+    "category": "process",
+    "capabilities": [
+      "ideation",
+      "planning"
+    ],
+    "risk": "low",
+    "deps": [],
+    "limitations": "optional local server is bash-only; core method readable"
+  },
+  "idea-refine": {
+    "category": "process",
+    "capabilities": [
+      "ideation",
+      "decision"
+    ],
+    "risk": "low"
+  },
+  "writing-plans": {
+    "category": "process",
+    "capabilities": [
+      "planning",
+      "spec"
+    ],
+    "risk": "low"
+  },
+  "planning-and-task-breakdown": {
+    "category": "process",
+    "capabilities": [
+      "planning"
+    ],
+    "risk": "low"
+  },
+  "executing-plans": {
+    "category": "process",
+    "capabilities": [
+      "planning",
+      "verification"
+    ],
+    "risk": "low"
+  },
+  "spec-driven-development": {
+    "category": "process",
+    "capabilities": [
+      "spec",
+      "planning"
+    ],
+    "risk": "low"
+  },
+  "constraint-driven-development": {
+    "category": "process",
+    "capabilities": [
+      "spec",
+      "governance",
+      "verification"
+    ],
+    "risk": "low"
+  },
+  "incremental-implementation": {
+    "category": "process",
+    "capabilities": [
+      "code_impl",
+      "planning"
+    ],
+    "risk": "low"
+  },
+  "doubt-driven-development": {
+    "category": "process",
+    "capabilities": [
+      "decision",
+      "verification"
+    ],
+    "risk": "low"
+  },
+  "source-driven-development": {
+    "category": "process",
+    "capabilities": [
+      "research",
+      "code_impl"
+    ],
+    "risk": "low"
+  },
+  "search-first": {
+    "category": "process",
+    "capabilities": [
+      "discovery",
+      "research"
+    ],
+    "risk": "low"
+  },
+  "test-driven-development": {
+    "category": "testing",
+    "capabilities": [
+      "testing",
+      "code_impl"
+    ],
+    "risk": "low"
+  },
+  "systematic-debugging": {
+    "category": "debugging",
+    "capabilities": [
+      "debugging",
+      "testing"
+    ],
+    "risk": "low"
+  },
+  "debugging-and-error-recovery": {
+    "category": "debugging",
+    "capabilities": [
+      "debugging"
+    ],
+    "risk": "low"
+  },
+  "agent-introspection-debugging": {
+    "category": "meta",
+    "capabilities": [
+      "self_debug",
+      "debugging"
+    ],
+    "risk": "low"
+  },
+  "verification-before-completion": {
+    "category": "quality",
+    "capabilities": [
+      "verification"
+    ],
+    "risk": "low"
+  },
+  "verification-loop": {
+    "category": "quality",
+    "capabilities": [
+      "verification",
+      "testing"
+    ],
+    "risk": "low",
+    "deps": [
+      "git"
+    ],
+    "limitations": "assumes a code repo with build/lint/test configured"
+  },
+  "agent-self-evaluation": {
+    "category": "quality",
+    "capabilities": [
+      "agent_eval",
+      "verification"
+    ],
+    "risk": "low"
+  },
+  "code-review-and-quality": {
+    "category": "quality",
+    "capabilities": [
+      "code_review"
+    ],
+    "risk": "low"
+  },
+  "requesting-code-review": {
+    "category": "quality",
+    "capabilities": [
+      "code_review",
+      "orchestration"
+    ],
+    "risk": "low"
+  },
+  "receiving-code-review": {
+    "category": "quality",
+    "capabilities": [
+      "code_review",
+      "decision"
+    ],
+    "risk": "low"
+  },
+  "differential-review": {
+    "category": "security",
+    "capabilities": [
+      "code_review",
+      "security"
+    ],
+    "risk": "low",
+    "deps": [
+      "git"
+    ]
+  },
+  "security-review": {
+    "category": "security",
+    "capabilities": [
+      "security",
+      "code_review"
+    ],
+    "risk": "low"
+  },
+  "security-and-hardening": {
+    "category": "security",
+    "capabilities": [
+      "security",
+      "supply_chain"
+    ],
+    "risk": "low"
+  },
+  "fp-check": {
+    "category": "security",
+    "capabilities": [
+      "security",
+      "verification"
+    ],
+    "risk": "low"
+  },
+  "github-actions-hardening": {
+    "category": "security",
+    "capabilities": [
+      "cicd",
+      "security"
+    ],
+    "risk": "low"
+  },
+  "safety-guard": {
+    "category": "security",
+    "capabilities": [
+      "governance",
+      "verification"
+    ],
+    "risk": "low"
+  },
+  "agent-architecture-audit": {
+    "category": "agent",
+    "capabilities": [
+      "agent_arch",
+      "security",
+      "observability"
+    ],
+    "risk": "low"
+  },
+  "continuous-agent-loop": {
+    "category": "agent",
+    "capabilities": [
+      "orchestration",
+      "automation",
+      "verification"
+    ],
+    "risk": "low"
+  },
+  "council": {
+    "category": "agent",
+    "capabilities": [
+      "decision",
+      "orchestration",
+      "research"
+    ],
+    "risk": "low",
+    "deps": [
+      "agent"
+    ]
+  },
+  "research": {
+    "category": "research",
+    "capabilities": [
+      "research",
+      "evidence_synthesis"
+    ],
+    "risk": "low",
+    "deps": [
+      "agent"
+    ]
+  },
+  "subagent-driven-development": {
+    "category": "agent",
+    "capabilities": [
+      "orchestration",
+      "code_impl"
+    ],
+    "risk": "low"
+  },
+  "dispatching-parallel-agents": {
+    "category": "agent",
+    "capabilities": [
+      "orchestration"
+    ],
+    "risk": "low"
+  },
+  "parallel-execution-optimizer": {
+    "category": "agent",
+    "capabilities": [
+      "orchestration",
+      "planning"
+    ],
+    "risk": "low"
+  },
+  "orchestration": {
+    "category": "agent",
+    "capabilities": [
+      "orchestration"
+    ],
+    "risk": "low"
+  },
+  "context-engineering": {
+    "category": "meta",
+    "capabilities": [
+      "context_eng"
+    ],
+    "risk": "low"
+  },
+  "agent-browser": {
+    "category": "automation",
+    "capabilities": [
+      "browser",
+      "automation"
+    ],
+    "risk": "med",
+    "deps": [
+      "node",
+      "browser"
+    ],
+    "limitations": "CLI install required; prefer preview_* tools"
+  },
+  "clone-website": {
+    "category": "re",
+    "capabilities": [
+      "clone_re",
+      "browser",
+      "frontend"
+    ],
+    "risk": "med",
+    "deps": [
+      "browser",
+      "agent"
+    ]
+  },
+  "replica-recon": {
+    "category": "re",
+    "capabilities": [
+      "clone_re",
+      "research"
+    ],
+    "risk": "low"
+  },
+  "replica-architect": {
+    "category": "re",
+    "capabilities": [
+      "architecture",
+      "clone_re"
+    ],
+    "risk": "low"
+  },
+  "replica-design": {
+    "category": "re",
+    "capabilities": [
+      "ui_ux",
+      "clone_re"
+    ],
+    "risk": "low"
+  },
+  "replica-build": {
+    "category": "re",
+    "capabilities": [
+      "code_impl",
+      "clone_re"
+    ],
+    "risk": "low"
+  },
+  "reverse-engineering-saas": {
+    "category": "re",
+    "capabilities": [
+      "clone_re",
+      "research"
+    ],
+    "risk": "med",
+    "deps": [
+      "browser"
+    ]
+  },
+  "hyperframes": {
+    "category": "media",
+    "capabilities": [
+      "media"
+    ],
+    "risk": "med",
+    "deps": [
+      "node"
+    ]
+  },
+  "hyperframes-cli": {
+    "category": "media",
+    "capabilities": [
+      "media"
+    ],
+    "risk": "med",
+    "deps": [
+      "node"
+    ]
+  },
+  "hyperframes-registry": {
+    "category": "media",
+    "capabilities": [
+      "media",
+      "ui_ux"
+    ],
+    "risk": "low"
+  },
+  "media-use": {
+    "category": "media",
+    "capabilities": [
+      "media"
+    ],
+    "risk": "med",
+    "deps": [
+      "node",
+      "network"
+    ],
+    "limitations": "submodule lib/ was not initialised; macOS-oriented tooling"
+  },
+  "reverse-any-video": {
+    "category": "media",
+    "capabilities": [
+      "media",
+      "clone_re"
+    ],
+    "risk": "med",
+    "deps": [
+      "node"
+    ]
+  },
+  "style-sampling": {
+    "category": "media",
+    "capabilities": [
+      "media"
+    ],
+    "risk": "low"
+  },
+  "docker-build-strategies": {
+    "category": "infra",
+    "capabilities": [
+      "devops"
+    ],
+    "risk": "low",
+    "deps": [
+      "docker"
+    ]
+  },
+  "docker-compose-patterns": {
+    "category": "infra",
+    "capabilities": [
+      "devops"
+    ],
+    "risk": "low",
+    "deps": [
+      "docker"
+    ]
+  },
+  "ci-cd-and-automation": {
+    "category": "infra",
+    "capabilities": [
+      "cicd"
+    ],
+    "risk": "low",
+    "deps": [
+      "git"
+    ]
+  },
+  "github-actions-templates": {
+    "category": "infra",
+    "capabilities": [
+      "cicd"
+    ],
+    "risk": "low"
+  },
+  "shipping-and-launch": {
+    "category": "infra",
+    "capabilities": [
+      "reliability",
+      "devops"
+    ],
+    "risk": "low"
+  },
+  "documentation-and-adrs": {
+    "category": "docs",
+    "capabilities": [
+      "writing",
+      "decision"
+    ],
+    "risk": "low"
+  },
+  "git-workflow-and-versioning": {
+    "category": "process",
+    "capabilities": [
+      "code_impl",
+      "reliability"
+    ],
+    "risk": "low",
+    "deps": [
+      "git"
+    ]
+  },
+  "using-git-worktrees": {
+    "category": "process",
+    "capabilities": [
+      "orchestration",
+      "code_impl"
+    ],
+    "risk": "med",
+    "deps": [
+      "git"
+    ]
+  },
+  "finishing-a-development-branch": {
+    "category": "process",
+    "capabilities": [
+      "verification",
+      "code_review"
+    ],
+    "risk": "low",
+    "deps": [
+      "git"
+    ]
+  },
+  "diagnose-ci-failures": {
+    "category": "infra",
+    "capabilities": [
+      "cicd",
+      "debugging"
+    ],
+    "risk": "low",
+    "deps": [
+      "gh"
+    ],
+    "limitations": "requires gh CLI, which is absent"
+  },
+  "cloudflare": {
+    "category": "infra",
+    "capabilities": [
+      "devops",
+      "api"
+    ],
+    "risk": "med",
+    "deps": [
+      "network"
+    ]
+  },
+  "supabase": {
+    "category": "infra",
+    "capabilities": [
+      "api",
+      "data_analysis"
+    ],
+    "risk": "med",
+    "deps": [
+      "network"
+    ]
+  },
+  "supabase-postgres-best-practices": {
+    "category": "data",
+    "capabilities": [
+      "data_analysis",
+      "architecture"
+    ],
+    "risk": "low"
+  },
+  "mcp-builder": {
+    "category": "agent",
+    "capabilities": [
+      "api",
+      "agent_arch"
+    ],
+    "risk": "low",
+    "deps": [
+      "node",
+      "python"
+    ]
+  },
+  "context7-cli": {
+    "category": "research",
+    "capabilities": [
+      "research",
+      "context_eng"
+    ],
+    "risk": "low",
+    "deps": [
+      "node",
+      "network"
+    ]
+  },
+  "docx": {
+    "category": "docs",
+    "capabilities": [
+      "documents"
+    ],
+    "risk": "low",
+    "deps": [
+      "python"
+    ]
+  },
+  "pdf": {
+    "category": "docs",
+    "capabilities": [
+      "documents"
+    ],
+    "risk": "low",
+    "deps": [
+      "python"
+    ]
+  },
+  "pptx": {
+    "category": "docs",
+    "capabilities": [
+      "documents"
+    ],
+    "risk": "low",
+    "deps": [
+      "python"
+    ]
+  },
+  "xlsx": {
+    "category": "docs",
+    "capabilities": [
+      "documents",
+      "data_analysis"
+    ],
+    "risk": "low",
+    "deps": [
+      "python"
+    ]
+  },
+  "caveman": {
+    "category": "style",
+    "capabilities": [
+      "writing"
+    ],
+    "risk": "low"
+  },
+  "ui-ux-pro-max-legacy": {
+    "category": "design",
+    "capabilities": [
+      "ui_ux"
+    ],
+    "risk": "low"
+  },
+  "reverse-engineer-anything": {
+    "category": "re",
+    "capabilities": [
+      "clone_re",
+      "code_impl"
+    ],
+    "risk": "med",
+    "deps": [
+      "python",
+      "git"
+    ],
+    "limitations": "no submodules; only references/ present"
+  }
+}

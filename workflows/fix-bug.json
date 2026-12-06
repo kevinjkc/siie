@@ -1,0 +1,107 @@
+{
+  "schema": "siie.workflow/1",
+  "version": 1,
+  "name": "fix_bug",
+  "objective": "Find the root cause of a failure and fix it",
+  "context": "generated from archetype 'fix_bug' for request: Find the root cause of a failure and fix it",
+  "prerequisites": [],
+  "skills": [
+    "agent-introspection-debugging",
+    "debugging-and-error-recovery",
+    "incremental-implementation",
+    "source-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "verification-loop"
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Reproduce the failure deterministically",
+      "capabilities": [
+        "debugging",
+        "testing"
+      ],
+      "skills": [
+        "systematic-debugging",
+        "debugging-and-error-recovery"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "risk_class": "A",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S2",
+      "goal": "Narrow to the failing layer with evidence",
+      "capabilities": [
+        "debugging",
+        "self_debug"
+      ],
+      "skills": [
+        "systematic-debugging",
+        "debugging-and-error-recovery"
+      ],
+      "depends_on": [
+        "S1"
+      ],
+      "parallel": false,
+      "risk_class": "A",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S3",
+      "goal": "Fix the cause, not the symptom",
+      "capabilities": [
+        "code_impl"
+      ],
+      "skills": [
+        "test-driven-development",
+        "incremental-implementation"
+      ],
+      "depends_on": [
+        "S2"
+      ],
+      "parallel": false,
+      "risk_class": "B",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S4",
+      "goal": "Add a regression test and verify",
+      "capabilities": [
+        "testing",
+        "verification"
+      ],
+      "skills": [
+        "test-driven-development",
+        "verification-loop"
+      ],
+      "depends_on": [
+        "S3"
+      ],
+      "parallel": false,
+      "risk_class": "B",
+      "check": "answer only when this step's output is observable"
+    }
+  ],
+  "decisions": [
+    "Stop and re-plan after two failures on the same step",
+    "Native tool wins when it closes the step"
+  ],
+  "error_handling": [
+    "preserve completed step outputs",
+    "record cause in telemetry",
+    "do not repeat an identical attempt"
+  ],
+  "done_criteria": [
+    "every step has observable output",
+    "no uncovered capability remains for a must-have step"
+  ],
+  "tests": [
+    "dry-run against a second request of the same archetype"
+  ],
+  "created_from_runs": 0,
+  "status": "template",
+  "workflow_id": "3957c78e1627"
+}

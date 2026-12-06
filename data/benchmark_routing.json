@@ -1,0 +1,714 @@
+{
+ "_schema": "siie.benchmark/1",
+ "kind": "expert_labeled_routing",
+ "note": "Rótulos escritos por especialista (não são execuções reais). Usado para medir acerto de roteamento; não mede sucesso de tarefa.",
+ "created_at": "2026-12-06",
+ "labels": 45,
+ "cases": [
+  {
+   "id": "B01",
+   "split": "test",
+   "request": "revise este pull request procurando falhas de segurança",
+   "archetype": "review_code",
+   "capabilities": [
+    "security",
+    "code_review"
+   ],
+   "accept": [
+    "security-review",
+    "differential-review"
+   ]
+  },
+  {
+   "id": "B02",
+   "split": "train",
+   "request": "preciso corrigir o bug intermitente no login",
+   "archetype": "fix_bug",
+   "capabilities": [
+    "debugging",
+    "testing"
+   ],
+   "accept": [
+    "systematic-debugging",
+    "debugging-and-error-recovery"
+   ]
+  },
+  {
+   "id": "B03",
+   "split": "train",
+   "request": "descubra por que o teste falha só no CI",
+   "archetype": "fix_bug",
+   "capabilities": [
+    "debugging",
+    "cicd"
+   ],
+   "accept": [
+    "systematic-debugging"
+   ]
+  },
+  {
+   "id": "B04",
+   "split": "test",
+   "request": "implemente uma tela de checkout",
+   "archetype": "build_feature",
+   "capabilities": [
+    "code_impl",
+    "frontend"
+   ],
+   "accept": [
+    "incremental-implementation",
+    "frontend-design"
+   ]
+  },
+  {
+   "id": "B05",
+   "split": "train",
+   "request": "melhore a performance da página inicial",
+   "archetype": "build_feature",
+   "capabilities": [
+    "frontend",
+    "observability"
+   ],
+   "accept": [
+    "web-perf",
+    "vercel-react-best-practices"
+   ]
+  },
+  {
+   "id": "B06",
+   "split": "train",
+   "request": "reduza o tamanho da imagem docker",
+   "archetype": "automate",
+   "capabilities": [
+    "devops"
+   ],
+   "accept": [
+    "docker-build-strategies"
+   ]
+  },
+  {
+   "id": "B07",
+   "split": "test",
+   "request": "configure docker compose com banco e cache",
+   "archetype": "automate",
+   "capabilities": [
+    "devops"
+   ],
+   "accept": [
+    "docker-compose-patterns"
+   ]
+  },
+  {
+   "id": "B08",
+   "split": "train",
+   "request": "quero um vídeo explicando o produto",
+   "archetype": "media_production",
+   "capabilities": [
+    "media"
+   ],
+   "accept": [
+    "hyperframes",
+    "media-use"
+   ]
+  },
+  {
+   "id": "B09",
+   "split": "train",
+   "request": "faça um clipe de 30 segundos com legendas",
+   "archetype": "media_production",
+   "capabilities": [
+    "media"
+   ],
+   "accept": [
+    "hyperframes-cli",
+    "hyperframes"
+   ]
+  },
+  {
+   "id": "B10",
+   "split": "test",
+   "request": "analise este csv de vendas",
+   "archetype": "data_analysis",
+   "capabilities": [
+    "data_analysis"
+   ],
+   "accept": [
+    "xlsx"
+   ]
+  },
+  {
+   "id": "B11",
+   "split": "train",
+   "request": "monte um dashboard financeiro no Excel",
+   "archetype": "data_analysis",
+   "capabilities": [
+    "data_analysis"
+   ],
+   "accept": [
+    "xlsx"
+   ]
+  },
+  {
+   "id": "B12",
+   "split": "train",
+   "request": "escreva a landing page do produto",
+   "archetype": "build_feature",
+   "capabilities": [
+    "marketing"
+   ],
+   "accept": [
+    "copywriting"
+   ]
+  },
+  {
+   "id": "B13",
+   "split": "test",
+   "request": "melhore o SEO e a estrutura de dados do site",
+   "archetype": "build_feature",
+   "capabilities": [
+    "seo"
+   ],
+   "accept": [
+    "seo-audit",
+    "schema"
+   ]
+  },
+  {
+   "id": "B14",
+   "split": "train",
+   "request": "descubra quem são os concorrentes e o preço deles",
+   "archetype": "research",
+   "capabilities": [
+    "research"
+   ],
+   "accept": [
+    "research"
+   ]
+  },
+  {
+   "id": "B15",
+   "split": "train",
+   "request": "revise a arquitetura do repositório inteiro",
+   "archetype": "review_code",
+   "capabilities": [
+    "architecture"
+   ],
+   "accept": [
+    "improve-codebase-architecture"
+   ]
+  },
+  {
+   "id": "B16",
+   "split": "test",
+   "request": "audite a segurança do endpoint de login",
+   "archetype": "security_audit",
+   "capabilities": [
+    "security"
+   ],
+   "accept": [
+    "security-review",
+    "security-and-hardening"
+   ]
+  },
+  {
+   "id": "B17",
+   "split": "train",
+   "request": "verifique se esta dependência tem CVE",
+   "archetype": "security_audit",
+   "capabilities": [
+    "supply_chain"
+   ],
+   "accept": [
+    "security-and-hardening"
+   ]
+  },
+  {
+   "id": "B18",
+   "split": "train",
+   "request": "crie um MCP server para a API interna",
+   "archetype": "build_feature",
+   "capabilities": [
+    "api",
+    "agent_arch"
+   ],
+   "accept": [
+    "mcp-builder"
+   ]
+  },
+  {
+   "id": "B19",
+   "split": "test",
+   "request": "documente a decisão de usar Postgres",
+   "archetype": "unknown",
+   "capabilities": [
+    "decision"
+   ],
+   "accept": [
+    "documentation-and-adrs"
+   ]
+  },
+  {
+   "id": "B20",
+   "split": "train",
+   "request": "quero lembrar das decisões de ontem",
+   "archetype": "memory_task",
+   "capabilities": [
+    "memory",
+    "retrieval"
+   ],
+   "accept": [
+    "persistent-memory"
+   ]
+  },
+  {
+   "id": "B21",
+   "split": "train",
+   "request": "instale uma skill para data science",
+   "archetype": "skill_evolution",
+   "capabilities": [
+    "skill_mgmt",
+    "discovery"
+   ],
+   "accept": [
+    "find-skills"
+   ]
+  },
+  {
+   "id": "B22",
+   "split": "test",
+   "request": "compare duas skills parecidas e diga qual usar",
+   "archetype": "skill_evolution",
+   "capabilities": [
+    "skill_mgmt"
+   ],
+   "accept": [
+    "siie"
+   ]
+  },
+  {
+   "id": "B23",
+   "split": "train",
+   "request": "crie uma skill nova para relatórios",
+   "archetype": "skill_evolution",
+   "capabilities": [
+    "skill_mgmt"
+   ],
+   "accept": [
+    "skill-creator",
+    "writing-skills"
+   ]
+  },
+  {
+   "id": "B24",
+   "split": "train",
+   "request": "orquestre três agentes em paralelo para pesquisar",
+   "archetype": "automate",
+   "capabilities": [
+    "orchestration"
+   ],
+   "accept": [
+    "dispatching-parallel-agents"
+   ]
+  },
+  {
+   "id": "B25",
+   "split": "test",
+   "request": "clone este site",
+   "archetype": "clone_product",
+   "capabilities": [
+    "clone_re"
+   ],
+   "accept": [
+    "clone-website",
+    "replica-recon"
+   ]
+  },
+  {
+   "id": "B26",
+   "split": "train",
+   "request": "reconstrua o app de reservas",
+   "archetype": "clone_product",
+   "capabilities": [
+    "clone_re"
+   ],
+   "accept": [
+    "replica-build",
+    "replica-architect"
+   ]
+  },
+  {
+   "id": "B27",
+   "split": "train",
+   "request": "revise a acessibilidade do formulário",
+   "archetype": "design_ui",
+   "capabilities": [
+    "ui_ux"
+   ],
+   "accept": [
+    "web-design-guidelines",
+    "ui-ux-pro-max"
+   ]
+  },
+  {
+   "id": "B28",
+   "split": "test",
+   "request": "projete o design system do aplicativo",
+   "archetype": "design_ui",
+   "capabilities": [
+    "ui_ux"
+   ],
+   "accept": [
+    "replica-design",
+    "frontend-design"
+   ]
+  },
+  {
+   "id": "B29",
+   "split": "train",
+   "request": "valide a migração do banco",
+   "archetype": "build_feature",
+   "capabilities": [
+    "data_analysis"
+   ],
+   "accept": [
+    "supabase-postgres-best-practices",
+    "supabase"
+   ]
+  },
+  {
+   "id": "B30",
+   "split": "train",
+   "request": "quero entender a documentação do Context7",
+   "archetype": "research",
+   "capabilities": [
+    "context_eng"
+   ],
+   "accept": [
+    "context7-cli"
+   ]
+  },
+  {
+   "id": "B31",
+   "split": "test",
+   "request": "proteja o pipeline do GitHub Actions",
+   "archetype": "security_audit",
+   "capabilities": [
+    "security",
+    "cicd"
+   ],
+   "accept": [
+    "github-actions-hardening"
+   ]
+  },
+  {
+   "id": "B32",
+   "split": "train",
+   "request": "faça o deploy com segurança",
+   "archetype": "automate",
+   "capabilities": [
+    "devops",
+    "reliability"
+   ],
+   "accept": [
+    "shipping-and-launch"
+   ]
+  },
+  {
+   "id": "B33",
+   "split": "train",
+   "request": "teste o fluxo de checkout automaticamente",
+   "archetype": "build_feature",
+   "capabilities": [
+    "testing"
+   ],
+   "accept": [
+    "test-driven-development",
+    "verification-loop"
+   ]
+  },
+  {
+   "id": "B34",
+   "split": "test",
+   "request": "verifique se o trabalho está completo antes de entregar",
+   "archetype": "review_code",
+   "capabilities": [
+    "verification"
+   ],
+   "accept": [
+    "verification-before-completion"
+   ]
+  },
+  {
+   "id": "B35",
+   "split": "train",
+   "request": "avalie a qualidade da sua própria resposta",
+   "archetype": "unknown",
+   "capabilities": [
+    "agent_eval"
+   ],
+   "accept": [
+    "agent-self-evaluation"
+   ]
+  },
+  {
+   "id": "B36",
+   "split": "train",
+   "request": "reduza o custo de tokens do prompt",
+   "archetype": "build_feature",
+   "capabilities": [
+    "context_eng"
+   ],
+   "accept": [
+    "context-engineering"
+   ]
+  },
+  {
+   "id": "B37",
+   "split": "test",
+   "request": "extraia as tabelas de um PDF",
+   "archetype": "data_analysis",
+   "capabilities": [
+    "documents"
+   ],
+   "accept": [
+    "pdf"
+   ]
+  },
+  {
+   "id": "B38",
+   "split": "train",
+   "request": "gere um pptx da apresentação",
+   "archetype": "media_production",
+   "capabilities": [
+    "documents"
+   ],
+   "accept": [
+    "pptx"
+   ]
+  },
+  {
+   "id": "B39",
+   "split": "train",
+   "request": "encontre uma biblioteca que faça parse de PDF",
+   "archetype": "research",
+   "capabilities": [
+    "research",
+    "discovery"
+   ],
+   "accept": [
+    "search-first",
+    "find-skills"
+   ]
+  },
+  {
+   "id": "B40",
+   "split": "test",
+   "request": "conserte o bug que quebra ao salvar",
+   "archetype": "fix_bug",
+   "capabilities": [
+    "debugging"
+   ],
+   "accept": [
+    "systematic-debugging",
+    "debugging-and-error-recovery"
+   ]
+  },
+  {
+   "id": "B41",
+   "split": "train",
+   "request": "dá um jeito no erro que aparece quando salvo",
+   "archetype": "fix_bug",
+   "capabilities": [
+    "debugging"
+   ],
+   "accept": [
+    "systematic-debugging",
+    "debugging-and-error-recovery"
+   ]
+  },
+  {
+   "id": "B42",
+   "split": "train",
+   "request": "faça o texto vender mais",
+   "archetype": "build_feature",
+   "capabilities": [
+    "marketing"
+   ],
+   "accept": [
+    "copywriting",
+    "cro"
+   ]
+  },
+  {
+   "id": "B43",
+   "split": "test",
+   "request": "quero saber se minha página converte bem",
+   "archetype": "data_analysis",
+   "capabilities": [
+    "data_analysis",
+    "marketing"
+   ],
+   "accept": [
+    "analytics"
+   ]
+  },
+  {
+   "id": "B44",
+   "split": "train",
+   "request": "melhore a velocidade do build de CI",
+   "archetype": "automate",
+   "capabilities": [
+    "cicd",
+    "devops"
+   ],
+   "accept": [
+    "ci-cd-and-automation",
+    "github-actions-templates"
+   ]
+  },
+  {
+   "id": "B45",
+   "split": "train",
+   "request": "xyzzy plugh quux",
+   "archetype": "unknown",
+   "capabilities": [],
+   "accept": []
+  },
+  {
+   "id": "G01",
+   "split": "global",
+   "request": "revise este diff procurando bugs, legibilidade e testes faltando",
+   "archetype": "review_code",
+   "capabilities": [
+    "code_review",
+    "testing"
+   ],
+   "accept": [
+    "code-review",
+    "code-review-and-quality"
+   ]
+  },
+  {
+   "id": "G02",
+   "split": "global",
+   "request": "o build quebra de forma intermitente, descubra a causa raiz",
+   "archetype": "fix_bug",
+   "capabilities": [
+    "debugging",
+    "testing"
+   ],
+   "accept": [
+    "systematic-debugging",
+    "debugging"
+   ]
+  },
+  {
+   "id": "G03",
+   "split": "global",
+   "request": "escreva os testes que faltam para este módulo antes de mexer no código",
+   "archetype": "build_feature",
+   "capabilities": [
+    "testing",
+    "code_impl"
+   ],
+   "accept": [
+    "test-driven-development",
+    "testing"
+   ]
+  },
+  {
+   "id": "G04",
+   "split": "global",
+   "request": "explique o que os números deste relatório mostram e onde estão os desvios",
+   "archetype": "data_analysis",
+   "capabilities": [
+    "data_analysis"
+   ],
+   "accept": [
+    "data-analysis",
+    "analytics"
+   ]
+  },
+  {
+   "id": "G05",
+   "split": "global",
+   "request": "pesquise na web o estado atual da regra e cite as fontes",
+   "archetype": "research",
+   "capabilities": [
+    "research"
+   ],
+   "accept": [
+    "web-research",
+    "research"
+   ]
+  },
+  {
+   "id": "G06",
+   "split": "global",
+   "request": "extraia um grafo de conhecimento de um serviço Java legado",
+   "archetype": "research",
+   "capabilities": [
+    "code_review",
+    "retrieval"
+   ],
+   "accept": [
+    "java-knowledge-graph"
+   ]
+  },
+  {
+   "id": "G07",
+   "split": "global",
+   "request": "escreva a especificação técnica desta feature antes de implementar",
+   "archetype": "build_feature",
+   "capabilities": [
+    "docs",
+    "planning"
+   ],
+   "accept": [
+    "specification",
+    "spec-driven-development"
+   ]
+  },
+  {
+   "id": "G08",
+   "split": "global",
+   "request": "quebre o épico em tarefas pequenas e implementáveis",
+   "archetype": "build_feature",
+   "capabilities": [
+    "planning"
+   ],
+   "accept": [
+    "tasks",
+    "planning-and-task-breakdown"
+   ]
+  },
+  {
+   "id": "G09",
+   "split": "global",
+   "request": "monte o plano de execução antes de codar",
+   "archetype": "build_feature",
+   "capabilities": [
+    "planning"
+   ],
+   "accept": [
+    "writing-plans",
+    "planning"
+   ]
+  },
+  {
+   "id": "G10",
+   "split": "global",
+   "request": "defina a direção visual e a tipografia de um artifact HTML",
+   "archetype": "design_ui",
+   "capabilities": [
+    "design",
+    "frontend"
+   ],
+   "accept": [
+    "artifact-design",
+    "frontend-design"
+   ]
+  }
+ ],
+ "note_global": "Split 'global' (G01-G10): casos rotulados para ids que só existem nas raizes globais do catalogo; nao substituem fit/val/test e nao entram na media historica."
+}

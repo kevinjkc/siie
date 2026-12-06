@@ -1,0 +1,85 @@
+{
+ "schema": "siie.workflow/1",
+ "version": 1,
+ "name": "data_analysis",
+ "objective": "Answer a question from data",
+ "context": "generated from archetype 'data_analysis' for request: Answer a question from data",
+ "prerequisites": [],
+ "skills": [
+  "analytics",
+  "supabase-postgres-best-practices",
+  "xlsx"
+ ],
+ "steps": [
+  {
+   "id": "S1",
+   "goal": "Define the question and the denominator",
+   "capabilities": [
+    "data_analysis",
+    "spec"
+   ],
+   "skills": [
+    "xlsx",
+    "analytics"
+   ],
+   "depends_on": [],
+   "parallel": false,
+   "risk_class": "A",
+   "check": "answer only when this step's output is observable"
+  },
+  {
+   "id": "S2",
+   "goal": "Extract and validate the data",
+   "capabilities": [
+    "data_analysis"
+   ],
+   "skills": [
+    "xlsx",
+    "analytics"
+   ],
+   "depends_on": [
+    "S1"
+   ],
+   "parallel": false,
+   "risk_class": "B",
+   "check": "answer only when this step's output is observable"
+  },
+  {
+   "id": "S3",
+   "goal": "Analyse and state uncertainty",
+   "capabilities": [
+    "data_analysis",
+    "evidence_synthesis"
+   ],
+   "skills": [
+    "analytics",
+    "supabase-postgres-best-practices"
+   ],
+   "depends_on": [
+    "S2"
+   ],
+   "parallel": false,
+   "risk_class": "A",
+   "check": "answer only when this step's output is observable"
+  }
+ ],
+ "decisions": [
+  "Stop and re-plan after two failures on the same step",
+  "Native tool wins when it closes the step"
+ ],
+ "error_handling": [
+  "preserve completed step outputs",
+  "record cause in telemetry",
+  "do not repeat an identical attempt"
+ ],
+ "done_criteria": [
+  "every step has observable output",
+  "no uncovered capability remains for a must-have step"
+ ],
+ "tests": [
+  "dry-run against a second request of the same archetype"
+ ],
+ "created_from_runs": 0,
+ "status": "template",
+ "workflow_id": "821fe2c65899"
+}

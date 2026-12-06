@@ -1,0 +1,104 @@
+{
+  "schema": "siie.workflow/1",
+  "version": 1,
+  "name": "research",
+  "objective": "Investigate a question and return a defensible answer",
+  "context": "generated from archetype 'research' for request: Investigate a question and return a defensible answer",
+  "prerequisites": [],
+  "skills": [
+    "autonomous-execution",
+    "context7-cli",
+    "council",
+    "persistent-memory",
+    "research",
+    "search-first",
+    "siie"
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Frame the question and decide what evidence would settle it",
+      "capabilities": [
+        "research",
+        "planning"
+      ],
+      "skills": [
+        "research",
+        "council"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "risk_class": "A",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S2",
+      "goal": "Gather sources in parallel and keep only reliable ones",
+      "capabilities": [
+        "research",
+        "browser"
+      ],
+      "skills": [
+        "research",
+        "context7-cli"
+      ],
+      "depends_on": [],
+      "parallel": true,
+      "risk_class": "A",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S3",
+      "goal": "Resolve contradictions and state confidence",
+      "capabilities": [
+        "evidence_synthesis",
+        "decision"
+      ],
+      "skills": [
+        "research"
+      ],
+      "depends_on": [
+        "S2"
+      ],
+      "parallel": false,
+      "risk_class": "A",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S4",
+      "goal": "Store durable findings",
+      "capabilities": [
+        "memory"
+      ],
+      "skills": [
+        "persistent-memory",
+        "siie"
+      ],
+      "depends_on": [
+        "S3"
+      ],
+      "parallel": false,
+      "risk_class": "A",
+      "check": "answer only when this step's output is observable"
+    }
+  ],
+  "decisions": [
+    "Stop and re-plan after two failures on the same step",
+    "Native tool wins when it closes the step"
+  ],
+  "error_handling": [
+    "preserve completed step outputs",
+    "record cause in telemetry",
+    "do not repeat an identical attempt"
+  ],
+  "done_criteria": [
+    "every step has observable output",
+    "no uncovered capability remains for a must-have step"
+  ],
+  "tests": [
+    "dry-run against a second request of the same archetype"
+  ],
+  "created_from_runs": 0,
+  "status": "template",
+  "workflow_id": "836a7ceedac4"
+}

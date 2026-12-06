@@ -1,0 +1,38 @@
+{
+ "schema": "siie.benchmarks/1",
+ "entries": [
+  {
+   "id": "BR-001",
+   "skill": "siie",
+   "skill_version": "1.5.0",
+   "scenario": "routing on 45 expert-labeled PT/EN requests",
+   "conditions": "train 30 / test 15, no real outcome data",
+   "result": "domain_hit_provider_hit_arch_ok",
+   "evidence": "data/calibration/compare_semantic.json",
+   "date": "2026-12-06",
+   "limitations": "labels are routing expectations, not task success"
+  },
+  {
+   "id": "BR-002",
+   "skill": "siie",
+   "skill_version": "1.0.1",
+   "scenario": "same 45 requests, baseline engine",
+   "conditions": "train 30 / test 15",
+   "result": "domain_hit_0.089_provider_hit_0.156",
+   "evidence": "data/calibration/compare_semantic.json",
+   "date": "2026-12-06",
+   "limitations": "baseline had no PT support; not a skill-quality claim"
+  },
+  {
+   "id": "FL-001",
+   "skill": "siie",
+   "skill_version": "1.5.0",
+   "scenario": "failure injection lab, 10 scenarios",
+   "conditions": "local Windows, real subprocesses, 1s timeout",
+   "result": "10/10 detected",
+   "evidence": "telemetry/lab.json",
+   "date": "2026-12-06",
+   "limitations": "injected faults, not production incidents"
+  }
+ ]
+}

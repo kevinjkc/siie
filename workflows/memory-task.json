@@ -1,0 +1,67 @@
+{
+  "schema": "siie.workflow/1",
+  "version": 1,
+  "name": "memory_task",
+  "objective": "Recall or record durable knowledge",
+  "context": "generated from archetype 'memory_task' for request: Recall or record durable knowledge",
+  "prerequisites": [],
+  "skills": [
+    "autonomous-execution",
+    "persistent-memory",
+    "siie"
+  ],
+  "steps": [
+    {
+      "id": "S1",
+      "goal": "Recall matching entries",
+      "capabilities": [
+        "memory",
+        "retrieval"
+      ],
+      "skills": [
+        "persistent-memory",
+        "siie"
+      ],
+      "depends_on": [],
+      "parallel": false,
+      "risk_class": "A",
+      "check": "answer only when this step's output is observable"
+    },
+    {
+      "id": "S2",
+      "goal": "Write the durable entry with evidence",
+      "capabilities": [
+        "memory"
+      ],
+      "skills": [
+        "persistent-memory",
+        "siie"
+      ],
+      "depends_on": [
+        "S1"
+      ],
+      "parallel": false,
+      "risk_class": "A",
+      "check": "answer only when this step's output is observable"
+    }
+  ],
+  "decisions": [
+    "Stop and re-plan after two failures on the same step",
+    "Native tool wins when it closes the step"
+  ],
+  "error_handling": [
+    "preserve completed step outputs",
+    "record cause in telemetry",
+    "do not repeat an identical attempt"
+  ],
+  "done_criteria": [
+    "every step has observable output",
+    "no uncovered capability remains for a must-have step"
+  ],
+  "tests": [
+    "dry-run against a second request of the same archetype"
+  ],
+  "created_from_runs": 0,
+  "status": "template",
+  "workflow_id": "644dc60548e2"
+}

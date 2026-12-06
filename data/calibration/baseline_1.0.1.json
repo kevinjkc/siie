@@ -1,0 +1,1386 @@
+{
+ "schema": "siie.calibration/1",
+ "engine": "1.0.1",
+ "dataset": "benchmark_routing.json (expert labels)",
+ "kind": "expert_labeled_routing",
+ "all": {
+  "n": 45,
+  "hit1": 0.08888888888888889,
+  "hit3": 0.1111111111111111,
+  "cap_recall": 0.18888888888888888,
+  "unknown_rate": 0.7111111111111111,
+  "archetype_acc": 0.2222222222222222,
+  "rows": [
+   {
+    "id": "B01",
+    "task_type": "unknown",
+    "expected": "review_code",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B02",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B03",
+    "task_type": "unknown",
+    "expected": "fix_bug",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B04",
+    "task_type": "build_feature",
+    "expected": "build_feature",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.5,
+    "unknown": false
+   },
+   {
+    "id": "B05",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B06",
+    "task_type": "media_production",
+    "expected": "automate",
+    "first": "style-sampling",
+    "top3": [
+     "style-sampling",
+     "hyperframes",
+     "hyperframes-registry"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false
+   },
+   {
+    "id": "B07",
+    "task_type": "unknown",
+    "expected": "automate",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B08",
+    "task_type": "unknown",
+    "expected": "media_production",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B09",
+    "task_type": "unknown",
+    "expected": "media_production",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B10",
+    "task_type": "unknown",
+    "expected": "data_analysis",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B11",
+    "task_type": "design_ui",
+    "expected": "data_analysis",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false
+   },
+   {
+    "id": "B12",
+    "task_type": "design_ui",
+    "expected": "build_feature",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false
+   },
+   {
+    "id": "B13",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B14",
+    "task_type": "unknown",
+    "expected": "research",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B15",
+    "task_type": "unknown",
+    "expected": "review_code",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B16",
+    "task_type": "unknown",
+    "expected": "security_audit",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B17",
+    "task_type": "unknown",
+    "expected": "security_audit",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B18",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B19",
+    "task_type": "unknown",
+    "expected": "unknown",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B20",
+    "task_type": "unknown",
+    "expected": "memory_task",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B21",
+    "task_type": "skill_evolution",
+    "expected": "skill_evolution",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "skill-doctor",
+     "find-skills"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B22",
+    "task_type": "research",
+    "expected": "skill_evolution",
+    "first": "council",
+    "top3": [
+     "council",
+     "search-first",
+     "research"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false
+   },
+   {
+    "id": "B23",
+    "task_type": "skill_evolution",
+    "expected": "skill_evolution",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "skill-doctor",
+     "find-skills"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B24",
+    "task_type": "unknown",
+    "expected": "automate",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B25",
+    "task_type": "clone_product",
+    "expected": "clone_product",
+    "first": "replica-recon",
+    "top3": [
+     "replica-recon",
+     "reverse-engineering-saas",
+     "clone-website"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B26",
+    "task_type": "unknown",
+    "expected": "clone_product",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B27",
+    "task_type": "unknown",
+    "expected": "design_ui",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B28",
+    "task_type": "design_ui",
+    "expected": "design_ui",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B29",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B30",
+    "task_type": "unknown",
+    "expected": "research",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B31",
+    "task_type": "unknown",
+    "expected": "security_audit",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B32",
+    "task_type": "unknown",
+    "expected": "automate",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B33",
+    "task_type": "automate",
+    "expected": "build_feature",
+    "first": "continuous-agent-loop",
+    "top3": [
+     "continuous-agent-loop",
+     "agent-browser",
+     "continuous-agent-loop"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B34",
+    "task_type": "unknown",
+    "expected": "review_code",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B35",
+    "task_type": "unknown",
+    "expected": "unknown",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B36",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B37",
+    "task_type": "unknown",
+    "expected": "data_analysis",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B38",
+    "task_type": "unknown",
+    "expected": "media_production",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B39",
+    "task_type": "unknown",
+    "expected": "research",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B40",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B41",
+    "task_type": "unknown",
+    "expected": "fix_bug",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B42",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B43",
+    "task_type": "unknown",
+    "expected": "data_analysis",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B44",
+    "task_type": "build_feature",
+    "expected": "automate",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false
+   },
+   {
+    "id": "B45",
+    "task_type": "unknown",
+    "expected": "unknown",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": true
+   }
+  ]
+ },
+ "train": {
+  "n": 30,
+  "hit1": 0.03333333333333333,
+  "hit3": 0.06666666666666667,
+  "cap_recall": 0.16666666666666666,
+  "unknown_rate": 0.7333333333333333,
+  "archetype_acc": 0.16666666666666666,
+  "rows": [
+   {
+    "id": "B02",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B03",
+    "task_type": "unknown",
+    "expected": "fix_bug",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B05",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B06",
+    "task_type": "media_production",
+    "expected": "automate",
+    "first": "style-sampling",
+    "top3": [
+     "style-sampling",
+     "hyperframes",
+     "hyperframes-registry"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false
+   },
+   {
+    "id": "B08",
+    "task_type": "unknown",
+    "expected": "media_production",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B09",
+    "task_type": "unknown",
+    "expected": "media_production",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B11",
+    "task_type": "design_ui",
+    "expected": "data_analysis",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false
+   },
+   {
+    "id": "B12",
+    "task_type": "design_ui",
+    "expected": "build_feature",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false
+   },
+   {
+    "id": "B14",
+    "task_type": "unknown",
+    "expected": "research",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B15",
+    "task_type": "unknown",
+    "expected": "review_code",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B17",
+    "task_type": "unknown",
+    "expected": "security_audit",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B18",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B20",
+    "task_type": "unknown",
+    "expected": "memory_task",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B21",
+    "task_type": "skill_evolution",
+    "expected": "skill_evolution",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "skill-doctor",
+     "find-skills"
+    ],
+    "hit1": false,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B23",
+    "task_type": "skill_evolution",
+    "expected": "skill_evolution",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "skill-doctor",
+     "find-skills"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B24",
+    "task_type": "unknown",
+    "expected": "automate",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B26",
+    "task_type": "unknown",
+    "expected": "clone_product",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B27",
+    "task_type": "unknown",
+    "expected": "design_ui",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B29",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B30",
+    "task_type": "unknown",
+    "expected": "research",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B32",
+    "task_type": "unknown",
+    "expected": "automate",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B33",
+    "task_type": "automate",
+    "expected": "build_feature",
+    "first": "continuous-agent-loop",
+    "top3": [
+     "continuous-agent-loop",
+     "agent-browser",
+     "continuous-agent-loop"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B35",
+    "task_type": "unknown",
+    "expected": "unknown",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B36",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B38",
+    "task_type": "unknown",
+    "expected": "media_production",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B39",
+    "task_type": "unknown",
+    "expected": "research",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B41",
+    "task_type": "unknown",
+    "expected": "fix_bug",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B42",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B44",
+    "task_type": "build_feature",
+    "expected": "automate",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false
+   },
+   {
+    "id": "B45",
+    "task_type": "unknown",
+    "expected": "unknown",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 1.0,
+    "unknown": true
+   }
+  ]
+ },
+ "test": {
+  "n": 15,
+  "hit1": 0.2,
+  "hit3": 0.2,
+  "cap_recall": 0.23333333333333334,
+  "unknown_rate": 0.6666666666666666,
+  "archetype_acc": 0.3333333333333333,
+  "rows": [
+   {
+    "id": "B01",
+    "task_type": "unknown",
+    "expected": "review_code",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B04",
+    "task_type": "build_feature",
+    "expected": "build_feature",
+    "first": "writing-plans",
+    "top3": [
+     "writing-plans",
+     "spec-driven-development",
+     "constraint-driven-development"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.5,
+    "unknown": false
+   },
+   {
+    "id": "B07",
+    "task_type": "unknown",
+    "expected": "automate",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B10",
+    "task_type": "unknown",
+    "expected": "data_analysis",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B13",
+    "task_type": "unknown",
+    "expected": "build_feature",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B16",
+    "task_type": "unknown",
+    "expected": "security_audit",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B19",
+    "task_type": "unknown",
+    "expected": "unknown",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B22",
+    "task_type": "research",
+    "expected": "skill_evolution",
+    "first": "council",
+    "top3": [
+     "council",
+     "search-first",
+     "research"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": false
+   },
+   {
+    "id": "B25",
+    "task_type": "clone_product",
+    "expected": "clone_product",
+    "first": "replica-recon",
+    "top3": [
+     "replica-recon",
+     "reverse-engineering-saas",
+     "clone-website"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B28",
+    "task_type": "design_ui",
+    "expected": "design_ui",
+    "first": "frontend-design",
+    "top3": [
+     "frontend-design",
+     "ui-ux-pro-max",
+     "web-design-guidelines"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B31",
+    "task_type": "unknown",
+    "expected": "security_audit",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B34",
+    "task_type": "unknown",
+    "expected": "review_code",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B37",
+    "task_type": "unknown",
+    "expected": "data_analysis",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   },
+   {
+    "id": "B40",
+    "task_type": "fix_bug",
+    "expected": "fix_bug",
+    "first": "systematic-debugging",
+    "top3": [
+     "systematic-debugging",
+     "debugging-and-error-recovery",
+     "agent-introspection-debugging"
+    ],
+    "hit1": true,
+    "hit3": true,
+    "cap_recall": 1.0,
+    "unknown": false
+   },
+   {
+    "id": "B43",
+    "task_type": "unknown",
+    "expected": "data_analysis",
+    "first": "siie",
+    "top3": [
+     "siie",
+     "autonomous-execution",
+     "parallel-execution-optimizer"
+    ],
+    "hit1": false,
+    "hit3": false,
+    "cap_recall": 0.0,
+    "unknown": true
+   }
+  ]
+ }
+}
