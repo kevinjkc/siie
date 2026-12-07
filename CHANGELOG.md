@@ -37,6 +37,17 @@ skills e desfechos de execução. Nenhum identifica pessoa, máquina ou caminho.
 - Referências a documentos internos do repositório de engenharia substituídas
   por descrições funcionais; caminhos absolutos de host removidos da
   documentação distribuída.
+- O CI passou a julgar o artefato, não uma cópia. Os testes rodavam neste
+  repositório e nada provava que ele fosse o que o publicador gera: essa era a
+  causa comum de o programa publicado responder a versão anterior e de uma tag
+  apontar para um commit não verificado. Agora um job monta o pacote a partir do
+  próprio checkout, compara byte a byte com a árvore testada e valida o resultado
+  instalado; qualquer divergência falha citando o arquivo. Publicar uma tag sem
+  execução verde do mesmo commit deixa de depender de disciplina: o commit de uma
+  release é reconhecido e recusado, e a verificação de execuções verdes pode ser
+  consultada antes e depois da tag (`--wait`).
+  A documentação de engenharia não faz parte do pacote — a lista de arquivos
+  publicados é explícita e o verificador imprime o que ficou de fora e por quê.
 
 ## 1.6.0 — 2026-12-06
 
