@@ -18,6 +18,8 @@ skills e desfechos de execução. Nenhum identifica pessoa, máquina ou caminho.
   idempotência (nada é sobrescrito) e o caso sem fonte empacotada. Cobertura
   passou de 48 para 50 verificações, e `bootstrap_state()` não depende de
   nenhum caminho absoluto da máquina.
+- A verificação de dependência ausente deixou de depender do binário estar
+  instalado na máquina: passou a forçar o cenário de binário faltando.
 
 ### Alterado
 - Referências a documentos internos do repositório de engenharia substituídas

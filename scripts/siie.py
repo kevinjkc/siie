@@ -1569,10 +1569,20 @@ def _selftest_body():
     g2 = gaps_report()
     t.check("G2 gaps separates unprovided and single provider", isinstance(g2["unprovided_capabilities"], list) and isinstance(g2["single_provider"], list))
 
-    if shutil.which("gh") is None:
+    # Hermetic fixture: force the missing-binary path instead of inheriting whatever
+    # the host happens to have installed. Without the cache_clear the lru_cache on
+    # tool_available still reports gh as present and the check reads the wrong branch.
+    _prev_path = os.environ.get("PATH", "")
+    os.environ["PATH"] = ""
+    tool_available.cache_clear()
+    try:
         pci = plan("diagnose the failing CI run on my PR")
         reasons = [r["reason"] for st in pci["steps"] for r in st["rejected"]]
-        t.check("X1 missing binary is a rejection reason", any(r.startswith("missing dependency") for r in reasons), str(reasons[:1]), skip=not catalog_ok)
+        t.check("X1 missing binary is a rejection reason",
+                "missing dependency gh" in reasons, str(reasons[:1]), skip=not catalog_ok)
+    finally:
+        os.environ["PATH"] = _prev_path
+        tool_available.cache_clear()
 
     v = verify()
     t.check("V1 verify runs", isinstance(v["checks"], list) and len(v["checks"]) >= 5)
