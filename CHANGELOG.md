@@ -7,6 +7,48 @@ estão no repositório privado de engenharia. Identificadores citados
 (`inv_…`, `rf…`) são dados públicos do próprio projeto: inventário provisório de
 skills e desfechos de execução. Nenhum identifica pessoa, máquina ou caminho.
 
+## Não publicada — correções 1.6.x
+
+### Corrigido
+- `--version` e `--help` semeavam `data/` e `workflows/` antes de interpretar o
+  argumento: numa home vazia criavam 23 arquivos para responder uma pergunta
+  sobre o programa. Agora não escrevem **nada**, em nenhuma árvore. A semeadura é
+  inicialização e pertence a executar o motor, não a perguntar o que ele é.
+- O léxico era lido na importação, então uma instalação sem `data/` nem
+  `workflows/` abortava com `lexicon.json not found` antes de qualquer comando —
+  inclusive `--version`. A camada semântica passou a carregar sob demanda
+  (`_semantic()`): o diagnóstico responde sempre, e um comando que realmente
+  precisa do léxico falha nomeando os dois caminhos procurados, sem responder
+  plano falso.
+
+  **Atenção, próxima sessão:** o `bootstrap_state()` que se vê em `main()` **não**
+  era a causa e mexer nele não corrige nada. A causa era a resolução do
+  `lexicon.json` no nível do módulo, executada antes de `main()` interpretar
+  `argv`, o que tornava a semeadura durante a importação uma obrigação. Por isso
+  `--version` criava 23 arquivos numa árvore instalada com `data/` ao lado do
+  `SKILL.md`, mesmo quando `main()` já excluía o comando do bootstrap. A
+  invariante é no import: importar o motor não lê, não cria e não exige nada; a
+  partir daí, só um comando que executa o motor inicializa.
+- Contagem de verificações da suíte de 1.6 em `SKILL.md` estava em 48; são 68.
+
+### Adicionado
+- Modelo de execução `siie.execution_event/1` em
+  `telemetry/execution_events.jsonl`, com quatro eventos
+  (`skill_invoked`, `skill_completed`, `skill_failed`, `run_completed`) e schema
+  extensível. `event_id` é derivado do conteúdo, então reenviar o mesmo fato não
+  duplica a linha: a ingestão é idempotente.
+- `outcome invoke <run_id> skill=<id> [step=…]` e
+  `outcome skill <run_id> skill=<id> status=success|failure [evidence=…]`
+  registram o que foi de fato chamado.
+
+### Corrigido (atribuição)
+- A confiabilidade por skill atribuía o resultado a toda skill **planejada**: um
+  plano com 16 skills e duas executadas creditava as 16. Agora só skill com
+  `skill_invoked` tem taxa, e `skill_failed` conta como falha daquela skill.
+- Outcome sem eventos fica `unattributed`: desconhecido, nunca 0 e nunca
+  sucesso. Os registros existentes não são reescritos nem reinterpretados —
+  `reliability report` passa a dizer `attributed=0 unattributed=2` em vez de
+  inventar taxa.
 ## 1.6.1 — 2026-12-07
 
 ### Corrigido

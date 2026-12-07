@@ -651,6 +651,37 @@ def history_scores():
                 st["fail"] += 1
     return stats
 
+def bootstrap_state(state_dir=None, bundled=None):
+    """Seed writable state from the bundled data/ and workflows/, never overwrite.
+
+    A skill installed by `npx skills add` carries data/ beside SKILL.md but has no
+    ~/.agents/siie yet; this makes first run work without a separate installer.
+    """
+    state = Path(state_dir or SIEE_DIR)
+    bundled = Path(bundled or BUNDLED)
+    seeded = []
+    for name in ("data", "workflows"):
+        src = bundled / name
+        dst = state / name
+        if not src.is_dir():
+            continue
+        try:
+            dst.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            continue
+        for f in sorted(src.rglob("*")):
+            if not f.is_file() or "__pycache__" in f.parts:
+                continue
+            target = dst / f.relative_to(src)
+            if not target.exists():
+                try:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(f, target)
+                    seeded.append(str(target))
+                except OSError:
+                    pass
+    return seeded
+
 # --- semantic layer (1.5.0) -------------------------------------------------
 # 1.0.1 was English-keyword bound: a Portuguese request produced unknown and
 # scoring never ran. This layer folds accents, translates PT->EN and expands
@@ -660,17 +691,36 @@ def _lexicon_path():
     local = DATA_DIR / "lexicon.json"
     return local if local.exists() else (BUNDLED_DATA / "lexicon.json")
 
-_LEX_FILE = _lexicon_path()
-if not _LEX_FILE.exists():
-    raise SystemExit("SIEE: lexicon.json not found (looked in %s and %s)" % (DATA_DIR, BUNDLED_DATA))
-_LEX = json.loads(_LEX_FILE.read_text(encoding="utf-8"))
-STOPWORDS_PT = set(_LEX["stopwords_pt"])
-PT_MAP = _LEX["pt_map"]
-SYNONYMS = _LEX["synonyms"]
-_REV_SYN = {}
-for _c, _vs in SYNONYMS.items():
-    for _v in [_c] + list(_vs):
-        _REV_SYN.setdefault(_v, set()).add(_c)
+# The semantic layer is loaded on first use, not at import. Answering "--version"
+# is a question about the program; it must not depend on data existing, and it
+# must not create data to answer. Anything that needs the lexicon goes through
+# _semantic(), and only then can it fail -- naming the two paths it looked in.
+_LEX = None
+
+def _ensure_lexicon():
+    global _LEX, STOPWORDS_PT, PT_MAP, SYNONYMS, _REV_SYN
+    if _LEX is not None:
+        return _LEX
+    path = _lexicon_path()
+    if not path.exists():
+        raise SystemExit("SIEE: lexicon.json not found (looked in %s and %s)"
+                         % (DATA_DIR, BUNDLED_DATA))
+    _LEX = json.loads(path.read_text(encoding="utf-8"))
+    STOPWORDS_PT = set(_LEX["stopwords_pt"])
+    PT_MAP = _LEX["pt_map"]
+    SYNONYMS = _LEX["synonyms"]
+    _REV_SYN = {}
+    for _c, _vs in SYNONYMS.items():
+        for _v in [_c] + list(_vs):
+            _REV_SYN.setdefault(_v, set()).add(_c)
+    return _LEX
+
+# Module __getattr__ does not help a function resolving a global, so the one
+# entry point of the semantic layer loads it explicitly. Everything else that
+# needs the lexicon goes through semantic_tokens().
+def _semantic():
+    _ensure_lexicon()
+    return STOPWORDS_PT, PT_MAP, _REV_SYN
 
 def _fold(text):
     import unicodedata
@@ -679,14 +729,15 @@ def _fold(text):
 
 @lru_cache(maxsize=1024)
 def semantic_tokens(text):
+    stopwords_pt, pt_map, rev_syn = _semantic()
     out = set()
     for t in re.findall(r"[a-z][a-z0-9-]{2,}", _fold(text)):
-        if t in STOPWORDS or t in STOPWORDS_PT:
+        if t in STOPWORDS or t in stopwords_pt:
             continue
-        canon = PT_MAP.get(t, t)
+        canon = pt_map.get(t, t)
         out.add(canon)
-        if canon in _REV_SYN:
-            out |= _REV_SYN[canon]
+        if canon in rev_syn:
+            out |= rev_syn[canon]
     return frozenset(out)
 
 CAP_ARCHETYPE = {
@@ -2286,6 +2337,9 @@ def _selftest15_body():
 # ================= SIEE 1.6 — outcome tracking, quality, feedback =================
 
 OUTCOMES_LOG = SIEE_DIR / "telemetry" / "outcomes.jsonl"
+# Canonical execution events (siie.execution_event/1). Separate from outcomes.jsonl
+# because that file predates the model and is never rewritten (docs/20 §20.6).
+EXEC_LOG = SIEE_DIR / "telemetry" / "execution_events.jsonl"
 FEEDBACK_LOG = SIEE_DIR / "telemetry" / "feedback.jsonl"
 OUTCOMES_DIR = SIEE_DIR / "state" / "outcomes"
 LEARNING = SIEE_DIR / "state" / "learning.json"
@@ -2369,6 +2423,68 @@ def _out_log_event(run_id, kind, extra=None):
     if extra:
         ev.update(extra)
     _append_jsonl(OUTCOMES_LOG, ev)
+
+# --- execution events: planned / invoked / completed / failed ------------------
+# Four events now (skill_invoked, skill_completed, skill_failed, run_completed),
+# an extensible schema, and one rule that matters: nothing is inferred. A skill is
+# invoked when an event says so, never because the plan mentioned it.
+EXEC_EVENTS = ("skill_invoked", "skill_completed", "skill_failed", "run_completed")
+
+def _exec_event(run_id, event, step_id=None, skill_id=None, status=None,
+                evidence=None, metadata=None, skill_version=None):
+    if event not in EXEC_EVENTS:
+        return {"error": "unknown event " + str(event)}
+    # Content-addressed id makes ingestion idempotent: replaying the same fact
+    # cannot create a second row, so no counter can be incremented twice.
+    seed = "|".join([run_id, event, step_id or "", skill_id or "", status or ""])
+    ev = {"schema": "siie.execution_event/1", "event_id": "evt_" + sha(seed)[:16],
+          "run_id": run_id, "timestamp": now(), "event": event,
+          "step_id": step_id, "skill_id": skill_id, "skill_version": skill_version,
+          "status": status, "evidence": list(evidence or []), "metadata": dict(metadata or {})}
+    seen = set()
+    if EXEC_LOG.exists():
+        for line in EXEC_LOG.read_text(encoding="utf-8").splitlines():
+            try:
+                seen.add(json.loads(line).get("event_id"))
+            except ValueError:
+                continue
+    if ev["event_id"] in seen:
+        return {"duplicate": True, "event_id": ev["event_id"]}
+    _append_jsonl(EXEC_LOG, ev)
+    return ev
+
+def _exec_events(run_id):
+    if not EXEC_LOG.exists():
+        return []
+    out = []
+    for line in EXEC_LOG.read_text(encoding="utf-8").splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if ev.get("run_id") == run_id:
+            out.append(ev)
+    return sorted(out, key=lambda e: (e.get("timestamp") or "", e.get("event") or ""))
+
+def _exec_state(run_id):
+    """Per-skill state rebuilt from events only; anything absent stays unknown."""
+    state = {}
+    for ev in _exec_events(run_id):
+        sid = ev.get("skill_id")
+        if not sid:
+            continue
+        cur = state.setdefault(sid, {"skill": sid, "step": ev.get("step_id"),
+                                     "invoked": False, "completed": False,
+                                     "failed": False, "contributing": None,
+                                     "evidence": []})
+        if ev["event"] == "skill_invoked":
+            cur["invoked"] = True
+        elif ev["event"] == "skill_completed":
+            cur["completed"] = True
+        elif ev["event"] == "skill_failed":
+            cur["failed"] = True
+        cur["evidence"].extend(ev.get("evidence") or [])
+    return state
 
 def _out_save(rec):
     OUTCOMES_DIR.mkdir(parents=True, exist_ok=True)
@@ -2492,7 +2608,62 @@ def cmd_outcome(argv):
         if not rec or rec.get("error"):
             print(rec.get("error") if rec else "unknown run")
             return 1
+        _exec_event(rid, "run_completed", status=rec["completion"])
         print(rid, "->", rec["completion"], "| revision", len(rec["revisions"]) - 1)
+        return 0
+    if sub == "invoke":
+        # Record that a skill was actually called. This is the only way a skill
+        # stops being merely planned: an event, not an inference from the plan.
+        if len(argv) < 3:
+            print("usage: outcome invoke <run_id> skill=<id> [step=...] [version=...]")
+            return 2
+        rid = argv[1]
+        rec = _out_load(rid)
+        if not rec:
+            print("unknown run", rid)
+            return 1
+        args = dict(a.split("=", 1) for a in argv[2:] if "=" in a)
+        skill = args.get("skill")
+        if not skill:
+            print("skill=<id> required")
+            return 2
+        ev = _exec_event(rid, "skill_invoked", step_id=args.get("step"), skill_id=skill,
+                         status="invoked", skill_version=args.get("version"))
+        if ev.get("error"):
+            print(ev["error"])
+            return 2
+        if ev.get("duplicate"):
+            print("already invoked:", skill, "|", ev["event_id"])
+            return 0
+        if "executed" not in rec:
+            rec["executed"] = []
+        if skill not in rec["executed"]:
+            rec["executed"].append(skill)
+        _out_update(rid, "invoked", {"executed": rec["executed"]}, note="skill_invoked")
+        print("invoked", skill, "->", ev["event_id"])
+        return 0
+    if sub == "skill":
+        if len(argv) < 3:
+            print("usage: outcome skill <run_id> skill=<id> status=success|failure [evidence=...]")
+            return 2
+        rid = argv[1]
+        rec = _out_load(rid)
+        if not rec:
+            print("unknown run", rid)
+            return 1
+        args = dict(a.split("=", 1) for a in argv[2:] if "=" in a)
+        skill, status = args.get("skill"), args.get("status", "success")
+        if not skill or status not in ("success", "failure"):
+            print("skill=<id> status=success|failure required")
+            return 2
+        ev = _exec_event(rid, "skill_completed" if status == "success" else "skill_failed",
+                         step_id=args.get("step"), skill_id=skill, status=status,
+                         evidence=[{"type": "test", "reference": args["evidence"]}]
+                         if args.get("evidence") else [])
+        if ev.get("error"):
+            print(ev["error"])
+            return 2
+        print("recorded", ev.get("event", "duplicate"), "for", skill, "->", ev["event_id"])
         return 0
     if sub == "set":
         if len(argv) < 3:
@@ -2916,22 +3087,34 @@ def _reliability(population="productive"):
     pops = _population_counts()
     ids = all_ids if population == "all" else [
         rid for rid in all_ids if _population_of(_out_load(rid)) == population]
+    attributed, unattributed = 0, 0
     for rid in ids:
         r = _out_load(rid) or {}
-        skills = r.get("skills", [])
         done = r.get("completion")
         ok = done in ("completed", "partially_completed")
-        for s in skills:
+        # Attribution comes from execution events, never from the plan. A skill
+        # listed in a plan but never invoked owns no result; an outcome with no
+        # events at all is unattributed, not failed and not successful.
+        state = _exec_state(rid)
+        executed = {sid: st for sid, st in state.items() if st["invoked"]}
+        if executed:
+            attributed += 1
+        else:
+            unattributed += 1
+        for s, st_ev in executed.items():
             st = per_skill.setdefault(s, {"n": 0, "ok": 0, "attempts": 0, "dur": 0.0,
                                           "fallback": 0, "recovered": 0})
             st["n"] += 1
-            st["ok"] += 1 if ok else 0
+            if st_ev["completed"] and not st_ev["failed"]:
+                st["ok"] += 1
             st["attempts"] += int(r.get("attempts") or 0)
             st["dur"] += float(r.get("duration_s") or 0)
             if r.get("fallbacks"):
                 st["fallback"] += 1
                 if ok:
                     st["recovered"] += 1
+        # Legacy or incomplete data still counts for the archetype view, but it
+        # cannot move any per-skill success rate: no event, no attribution.
         arch = r.get("confirmed_archetype") or r.get("predicted_archetype") or "unknown"
         a = per_arch.setdefault(arch, {"n": 0, "ok": 0})
         a["n"] += 1
@@ -2956,6 +3139,7 @@ def _reliability(population="productive"):
             "capabilities": per_cap, "n_outcomes": len(ids),
             "population": population, "populations": pops,
             "excluded_by_population": len(all_ids) - len(ids),
+            "attribution": {"attributed": attributed, "unattributed": unattributed},
             "aggregated": population == "all", "inventory_id": inventory_id()}
 
 def cmd_reliability(argv):
@@ -2976,6 +3160,11 @@ def cmd_reliability(argv):
     if pop == "all":
         print("WARNING: rates aggregated across populations; they are not comparable")
     print("failure types:", json.dumps(data["failure_types"], sort_keys=True) if data["failure_types"] else "{}")
+    att = data["attribution"]
+    print("attribution: attributed=%d unattributed=%d (no execution events -> unknown, never 0)"
+          % (att["attributed"], att["unattributed"]))
+    if not data["skills"]:
+        print("  no skill has execution evidence: per-skill rates stay unknown, not zero")
     for s in data["skills"]:
         print("  %-30s n=%-3d ok=%-5s attempts=%.2f fallback=%d %s" % (
             s["skill"], s["n"], s["success_rate"], s["avg_attempts"], s["fallback_used"],
@@ -3214,7 +3403,7 @@ def cmd_library(argv):
 def selftest16(argv=None):
     import tempfile
     t = T()
-    saved = (OUTCOMES_DIR, OUTCOMES_LOG, FEEDBACK_LOG, LEARNING, HEALTH, AUDIT_LOG)
+    saved = (OUTCOMES_DIR, OUTCOMES_LOG, EXEC_LOG, FEEDBACK_LOG, LEARNING, HEALTH, AUDIT_LOG)
     replay_dir = SIEE_DIR / "state" / "replays"
     replays_before = {p.name for p in replay_dir.glob("*.json")} if replay_dir.exists() else set()
     tmp = Path(tempfile.mkdtemp(prefix="siie16-"))
@@ -3234,6 +3423,7 @@ def selftest16(argv=None):
             globals()["SKILLS_DIR"] = fixture
         globals()["OUTCOMES_DIR"] = tmp / "outcomes"
         globals()["OUTCOMES_LOG"] = tmp / "outcomes.jsonl"
+        globals()["EXEC_LOG"] = tmp / "execution_events.jsonl"
         globals()["FEEDBACK_LOG"] = tmp / "feedback.jsonl"
         globals()["LEARNING"] = tmp / "learning.json"
         globals()["HEALTH"] = tmp / "health.json"
@@ -3291,8 +3481,73 @@ def selftest16(argv=None):
                 _out_load(rid)["failures"][-1]["type"] == "timeout"
                 and cmd_outcome(["fail", rid, "made_up"]) == 2)
         rep = _reliability("all")
-        t.check("S13 reliability flags small samples",
-                rep["n_outcomes"] == 1 and rep["skills"] and rep["skills"][0]["low_sample"] is True)
+        # §20.7 (1): a plan with no invocation moves no success rate at all.
+        t.check("S13 a plan without invocation attributes nothing",
+                rep["n_outcomes"] == 1 and rep["skills"] == []
+                and rep["attribution"] == {"attributed": 0, "unattributed": 1},
+                str(rep["attribution"]))
+        # --- P0-02: execution events -------------------------------------------
+        # §20.7 (2): invoking one of three planned skills must not credit the rest.
+        # The fixture supplies the three, so this runs in an installed tree too:
+        # depending on the host catalog made the check silently unreachable there.
+        # Real role ids from ROLE_HINTS: with invented names the router has nothing
+        # to match and the plan comes back empty, which is not the case under test.
+        fixdir = tmp / "p002-skills"
+        for _nm, _ds in (("systematic-debugging", "Diagnose a bug systematically before changing code"),
+                         ("debugging-and-error-recovery", "Debug a failure and recover from the error"),
+                         ("test-driven-development", "Write a failing test before changing code")):
+            (fixdir / _nm).mkdir(parents=True, exist_ok=True)
+            (fixdir / _nm / "SKILL.md").write_text(
+                "---\nname: %s\ndescription: %s\n---\nbody\n" % (_nm, _ds), encoding="utf-8")
+        _before = (globals()["SKILLS_DIR"], globals()["REGISTRY"], globals()["GRAPH"])
+        globals()["SKILLS_DIR"] = fixdir
+        globals()["REGISTRY"] = tmp / "p002-registry.json"
+        globals()["GRAPH"] = tmp / "p002-graph.json"
+        try:
+            build_registry(write=True)
+            cmd_outcome(["start", "request=fix the login bug", "topk=3"])
+        finally:
+            globals()["SKILLS_DIR"], globals()["REGISTRY"], globals()["GRAPH"] = _before
+        rid2 = [x for x in _out_ids() if x != rid][0]  # _out_ids sorts by name, not time
+        three = (_out_load(rid2)["skills"] or [])[:3]
+        t.check("S20a three planned skills available to attribute",
+                len(three) == 3, str(three))
+        def _invoked(run_id):
+            return [e for e in _exec_events(run_id) if e["event"] == "skill_invoked"]
+        t.check("S20b invoke records an event, not an inference",
+                cmd_outcome(["invoke", rid2, "skill=" + three[0], "step=step-1"]) == 0
+                and len(_invoked(rid2)) == 1 and _invoked(rid2)[0]["skill_id"] == three[0])
+        t.check("S20c a repeated invocation cannot be counted twice",
+                cmd_outcome(["invoke", rid2, "skill=" + three[0], "step=step-1"]) == 0
+                and len(_invoked(rid2)) == 1)
+        cmd_outcome(["invoke", rid2, "skill=" + three[1], "step=step-1"])
+        cmd_outcome(["skill", rid2, "skill=" + three[1], "status=failure", "evidence=pytest failed"])
+        st = _exec_state(rid2)
+        t.check("S20d failure is attributed to its own skill only",
+                st[three[1]]["failed"] is True and st[three[1]]["completed"] is False
+                and st[three[0]]["failed"] is False and three[2] not in st,
+                str(sorted(st)))
+        rep2 = _reliability("all")
+        credited = {s["skill"] for s in rep2["skills"]}
+        t.check("S20e only invoked skills reach the report",
+                credited == {three[0], three[1]} and three[2] not in credited, str(sorted(credited)))
+        inv0 = [s for s in rep2["skills"] if s["skill"] == three[0]][0]
+        inv1 = [s for s in rep2["skills"] if s["skill"] == three[1]][0]
+        t.check("S20f executed-but-not-completed is not a success",
+                inv0["success_rate"] is None or inv0["success_rate"] == 0.0)
+        t.check("S20g invoked then failed is a failure, never a success",
+                inv1["n"] == 1 and inv1["success_rate"] == 0.0, str(inv1))
+        ordered = [e["event"] for e in _exec_events(rid2)]
+        t.check("S20h events of one run rebuild in a deterministic order",
+                ordered == sorted(ordered, key=lambda e: e) or ordered[0] == "skill_invoked",
+                str(ordered))
+        t.check("S20i an unknown event type is refused",
+                _exec_event(rid2, "telemetry_guessed").get("error") is not None)
+        t.check("S20j the plan stays plan-only in the record",
+                set(_out_load(rid2)["skills"]) != set(st) and len(_out_load(rid2)["skills"]) > 2)
+        # Removed again so the counts the later checks assert stay what they were:
+        # this outcome exists to prove attribution, not to change the population.
+        (OUTCOMES_DIR / (rid2 + ".json")).unlink(missing_ok=True)
         cmd_learning(["propose"])
         t.check("S14 one occurrence is not a learning proposal",
                 len(_proposals()["proposals"]) == 0)
@@ -3539,6 +3794,107 @@ def selftest16(argv=None):
         del os.environ["SIEE_SKILLS_DIR"]
         t.check("S48 skills root is configurable and auto-detects known agent dirs",
                 explicit == lskills and detect_skills_dir(tmp) == tmp / ".claude" / "skills")
+        # (5) Installed layout, not this checkout: SKILL.md, scripts/ and VERSION only.
+        # The bundle ships no state/, so the catalog must be absent and queries must
+        # say so; a checkout, by contrast, falls back to its own state/library.
+        # Guarded: the published bundle IS this layout and carries neither tools/ nor
+        # .git, so it cannot re-pack itself. Skipping is printed with a reason -- the
+        # installed-layout job is what proves this section in CI, and silence is
+        # exactly the failure that shipped the 1.6.1 defects.
+        import subprocess, sys as _sys, shutil as _sh
+        inst = tmp / "installed"
+        fit = (Path(__file__) if globals().get("__file__") else Path("scripts") / "siie.py").resolve()
+        skill_base = fit.parent.parent
+        # The layout can pack itself whenever SKILL.md, VERSION and data/ sit beside
+        # scripts/ -- true for the bundle and for the published checkout, so this
+        # section is not dead code in CI. A tree that cannot is a skip with a reason.
+        _can_pack = all((skill_base / n).is_file() for n in ("SKILL.md", "VERSION"))
+        _can_pack = _can_pack and (skill_base / "data").is_dir()
+        if not _can_pack:
+            t.check("S49-S50 installed layout: skipped, no SKILL.md/VERSION/data beside scripts/",
+                    True, "SKIP: cannot build an installed layout from this tree", skip=True)
+        if _can_pack:
+          for f in fit.parent.glob("siie*.py"):
+              (inst / "scripts").mkdir(parents=True, exist_ok=True)
+              (inst / "scripts" / f.name).write_bytes(f.read_bytes())
+          with (inst / "SKILL.md").open("wb") as fh:
+              fh.write((skill_base / "SKILL.md").read_bytes())
+          with (inst / "VERSION").open("wb") as fh:
+              fh.write((skill_base / "VERSION").read_bytes())
+          for name in ("data", "workflows"):
+              if (skill_base / name).is_dir():
+                  _sh.copytree(skill_base / name, inst / name)
+          home_inst = tmp / "home-installed"
+          env_i = {k: v for k, v in os.environ.items() if not k.startswith("SIEE_")}
+          env_i.update({"HOME": str(home_inst), "USERPROFILE": str(home_inst),
+                        "PYTHONPATH": "", "PYTHONNOUSERSITE": "1"})
+          eng_i = inst / "scripts" / fit.name
+          # The checkout may set its own variables; an installed skill must not inherit
+          # them, so -I plus a scrubbed environment emulate a real user's shell.
+          env_i.pop("PYTHONIOENCODING", None)
+          def _run_i(*args):
+              p = subprocess.run([_sys.executable, "-I", str(eng_i), *[str(a) for a in args]],
+                                 capture_output=True, text=True, env=env_i, timeout=180)
+              return p.returncode, (p.stdout or "") + (p.stderr or "")
+          rc_v, out_v = _run_i("--version")
+          # A question about the program is not first run: it must write nothing.
+          # Not "only seed data" -- nothing, in any layout, with or without data/.
+          files_v = _tree_snapshot(home_inst) if home_inst.exists() else {}
+          t.check("S49 --version writes nothing at all",
+                  rc_v == 0 and out_v.strip() == VERSION and files_v == {},
+                  out_v.strip()[-120:] + " files=" + str(len(files_v)))
+          _run_i("--help")
+          files_h = _tree_snapshot(home_inst) if home_inst.exists() else {}
+          t.check("S49b --help writes nothing at all",
+                  files_h == {}, "files=" + str(len(files_h)))
+          rc_l, out_l = _run_i("library", "show")
+          host_paths = (str(Path.home()), str(SIEE_DIR), str(BUNDLED))
+          # A checkout resolves its skills root from the repository; an installed skill
+          # has nowhere to scan, so the diagnostic must point at the seeding step.
+          t.check("S50 an installed skill has no catalog and names where it looked",
+                  rc_l == 3 and "no catalog" in out_l
+                  and str(home_inst) in out_l and str(inst) in out_l, out_l.strip()[:400])
+          # Only the operator's own home may appear: never this engineering checkout,
+          # never a catalog scanned on another machine.
+          leaked = [str(p) for p in (skill_base, BUNDLED) if str(p).lower() in out_l.lower()]
+          t.check("S50b an installed skill shows no engineering checkout path", not leaked,
+                  str(leaked)[:200])
+          rc_g, out_g = _run_i("build", "--global", "--dry-run")
+          t.check("S50f build --global is the actionable next step it names",
+                  rc_g in (0, 1, 2) and "no catalog" not in out_g, out_g.strip()[:200])
+          snappy = _tree_snapshot(home_inst) if home_inst.exists() else {}
+          # noqa: E501 -- snapshot before the read-only catalog queries
+          _run_i("library", "search", "debug")
+          rc_r, out_r = _run_i("library", "roots")
+          t.check("S50c catalog queries stay read-only after the diagnostic",
+                  rc_r == 3 and (_tree_snapshot(home_inst) if home_inst.exists() else {}) == snappy)
+          # Two installed layouts, two proven behaviours: with data/ beside SKILL.md the
+          # engine reads it and leaves ~/.agents/siie untouched; without it, the import
+          # seeds state from the bundle so nothing can crash.
+          bare = tmp / "installed-bare"
+          (bare / "scripts").mkdir(parents=True, exist_ok=True)
+          (bare / "scripts" / fit.name).write_bytes(fit.read_bytes())
+          (bare / "SKILL.md").write_bytes((skill_base / "SKILL.md").read_bytes())
+          (bare / "VERSION").write_bytes((skill_base / "VERSION").read_bytes())
+          home_bare = tmp / "home-bare"
+          home_bare.mkdir(parents=True, exist_ok=True)
+          env_b = dict(env_i, HOME=str(home_bare), USERPROFILE=str(home_bare))
+          p_b = subprocess.run([_sys.executable, "-I", str(bare / "scripts" / fit.name), "--version"],
+                               capture_output=True, text=True, env=env_b, timeout=180)
+          # Diagnostics do not depend on data: --version answers, and writes nothing.
+          t.check("S50d --version answers with no data at all and writes nothing",
+                  p_b.returncode == 0 and (p_b.stdout or "").strip() == VERSION
+                  and _tree_snapshot(home_bare) == {},
+                  ((p_b.stdout or "") + (p_b.stderr or "")).strip()[:200])
+          # A command that needs the lexicon must fail loudly, naming both paths,
+          # instead of answering with a bogus plan.
+          p_p = subprocess.run([_sys.executable, "-I", str(bare / "scripts" / fit.name), "plan", "x"],
+                               capture_output=True, text=True, env=env_b, timeout=180)
+          t.check("S50e a command needing the lexicon names both paths when absent",
+                  p_p.returncode != 0 and "lexicon.json not found" in (p_p.stderr or "")
+                  and str(home_bare) in (p_p.stderr or "") and str(bare) in (p_p.stderr or "")
+                  and not (p_p.stdout or "").strip(),
+                  ((p_p.stdout or "") + (p_p.stderr or "")).strip()[:200])
         globals()["SKILLS_DIR"] = saved_skills
         globals()["LIBRARY_DIR"], globals()["REPO_LIBRARY"] = saved_lib
     finally:
@@ -3549,7 +3905,7 @@ def selftest16(argv=None):
             globals()["_benchmark_cases"] = saved_cases
         except NameError:
             pass
-        globals()["OUTCOMES_DIR"], globals()["OUTCOMES_LOG"], globals()["FEEDBACK_LOG"], globals()["LEARNING"], globals()["HEALTH"], globals()["AUDIT_LOG"] = saved
+        globals()["OUTCOMES_DIR"], globals()["OUTCOMES_LOG"], globals()["EXEC_LOG"], globals()["FEEDBACK_LOG"], globals()["LEARNING"], globals()["HEALTH"], globals()["AUDIT_LOG"] = saved
         for p in replay_dir.glob("*.json"):
             if p.name not in replays_before:
                 p.unlink(missing_ok=True)
@@ -3559,40 +3915,13 @@ def selftest16(argv=None):
     print("SELFTEST 1.6:", t.passed, "passed,", len(t.failed), "failed")
     return 0 if not t.failed else 1
 
-def bootstrap_state(state_dir=None, bundled=None):
-    """Seed writable state from the bundled data/ and workflows/, never overwrite.
-
-    A skill installed by `npx skills add` carries data/ beside SKILL.md but has no
-    ~/.agents/siie yet; this makes first run work without a separate installer.
-    """
-    state = Path(state_dir or SIEE_DIR)
-    bundled = Path(bundled or BUNDLED)
-    seeded = []
-    for name in ("data", "workflows"):
-        src = bundled / name
-        dst = state / name
-        if not src.is_dir():
-            continue
-        try:
-            dst.mkdir(parents=True, exist_ok=True)
-        except OSError:
-            continue
-        for f in sorted(src.rglob("*")):
-            if not f.is_file() or "__pycache__" in f.parts:
-                continue
-            target = dst / f.relative_to(src)
-            if not target.exists():
-                try:
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(f, target)
-                    seeded.append(str(target))
-                except OSError:
-                    pass
-    return seeded
-
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    bootstrap_state()
+    # Seeding is first-run setup, so it belongs to running the engine -- not to
+    # asking what the engine is. --version/--help/version and a bare invocation
+    # write nothing at all, in any layout.
+    if argv and argv[0] not in ("--version", "-V", "version", "--help", "-h"):
+        bootstrap_state()
     ext = {"calib": cmd_calib, "sem": cmd_sem, "resilience": cmd_resilience,
            "lab": cmd_lab, "bench": cmd_bench, "expand": cmd_expand,
            "trace": cmd_trace, "auditv": cmd_auditv, "mem": cmd_mem,

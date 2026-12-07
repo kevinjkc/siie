@@ -57,7 +57,16 @@ python scripts/siie.py verify
 
 `build` scans your installed skills and writes `registry.json` and `graph.json`
 to the state directory. Data and workflow templates are seeded automatically on
-first run; nothing needs a separate installer.
+first run; nothing needs a separate installer. Commands that only answer
+questions about the program itself (`--version`, `--help`) create no state at all.
+
+## Catalog availability
+
+The skill as installed carries no prebuilt catalog. On a fresh install the
+`library` commands answer with an actionable diagnostic — `LIBRARY: no catalog at
+<state>/state/library or <skill>/state/library`, exit code 3 — and `build --global`
+is how you create one for this machine. A catalog describes the roots of the host
+it was scanned on, so it is never shipped here and never shared.
 
 ## Configuration
 

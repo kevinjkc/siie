@@ -14,7 +14,9 @@ Paths the allowlist excludes by design (docs/, state/, telemetry/, tools/, data/
 outside the seed list) are reported as excluded, never silently skipped.
 """
 
+import hashlib
 import importlib.util
+import json
 import shutil
 import subprocess
 import sys
@@ -22,6 +24,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+MANIFEST = "MANIFEST.json"
 
 
 def load_builder():
@@ -33,11 +36,78 @@ def load_builder():
 
 def inventory(root):
     return {p.relative_to(root).as_posix() for p in root.rglob("*")
-            if p.is_file() and "__pycache__" not in p.parts}
+            if p.is_file() and "__pycache__" not in p.parts and ".git" not in p.parts}
+
+
+def check_manifest(tree, hashes_only=False):
+    """Verify the tree against the manifest it ships.
+
+    This is the mode the published repository uses: it has no build-public.py,
+    because engineering tooling is not product, so the artifact must be able to
+    prove itself. Same verdicts, same messages.
+    """
+    path = tree / MANIFEST
+    if not path.is_file():
+        print("FAIL no %s in the tree: nothing proves what it published" % MANIFEST)
+        return 1
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    files = doc.get("files") or {}
+    present = inventory(tree)
+    present.discard(MANIFEST)
+    print("bundle: %d files declared by %s in %s" % (len(files), MANIFEST, tree.name))
+    missing = sorted(rel for rel in files if rel not in present)
+    changed = sorted(rel for rel in files if rel in present
+                     and hashlib.sha256((tree / rel).read_bytes()).hexdigest() != files[rel])
+    extra = sorted(present - set(files))
+    for rel in missing:
+        print("FAIL declared but missing: " + rel)
+    for rel in changed:
+        print("FAIL differs from the published hash: " + rel)
+    for rel in extra:
+        top = rel.split("/")[0]
+        why = {
+            "docs": "engineering documentation, not product",
+            "state": "runtime state, machine-specific",
+            "telemetry": "runtime telemetry, machine-specific",
+            "tools": "engineering tooling, not deployed",
+            "tests": "development tree only",
+        }.get(top, "outside the published manifest")
+        if top == ".github":
+            why = "CI workflows added by the repository, not by the bundle"
+        print("excluded by design (%s): %s" % (why, rel))
+    if missing or changed:
+        print("parity: FAIL (%d missing, %d different)" % (len(missing), len(changed)))
+        return 1
+    print("parity: every published file matches the hash it declares")
+    if hashes_only:
+        return 0
+    return validate_bundle(tree)
+
+
+def validate_bundle(bundle):
+    check = subprocess.run([sys.executable, str(ROOT / "tools" / "installed-layout-check.py"),
+                            "--skill", str(bundle)], capture_output=True, text=True)
+    raw = (check.stdout or "") + (check.stderr or "")
+    tail = [l for l in raw.splitlines()
+            if l.startswith(("SELFTEST", "installed layout", "FAIL", "[npx", "   "))]
+    for line in tail[-6:]:
+        print("  " + line)
+    if check.returncode != 0:
+        print(raw[-800:])
+        print("parity: FAIL the published bundle did not pass the installed-layout check")
+        return 1
+    print("parity: the bundle validated here is the bundle published")
+    return 0
 
 
 def main():
-    tree = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    hashes_only = "--hashes-only" in sys.argv
+    tree = Path(args[0]).resolve() if args else ROOT
+    if not (ROOT / "tools" / "build-public.py").is_file():
+        return check_manifest(tree, hashes_only)
+    if hashes_only:
+        return check_manifest(tree, True)
     builder = load_builder()
     tmp = Path(tempfile.mkdtemp(prefix="siie-parity-"))
     try:

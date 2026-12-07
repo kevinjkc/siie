@@ -52,6 +52,8 @@ python $S trace --last                            # run + linked audit events
 python $S auditv                                  # hash-chain audit verification
 python $S mem propose                             # lessons gated at 2+ runs
 python $S outcome start request="..."             # planned outcome with run_id
+python $S outcome invoke <run_id> skill=<id>      # this skill actually ran (event)
+python $S outcome skill <run_id> skill=<id> status=success|failure evidence="..."
 python $S outcome finish <run_id> completion=completed evidence="..." duration=12
 python $S quality rate <run_id> source=test scores=correctness=5,completeness=4 evidence="..."
 python $S feedback <run_id> verdict=approved reason="..."
@@ -60,7 +62,7 @@ python $S reliability report                      # success/attempts/latency by 
 python $S learning propose                        # pending proposals, never auto-applied
 python $S replay <run_id>                         # dry-run plan comparison, no effects
 python $S health                                  # verify + warnings + sample sizes
-python $S selftest16                              # 1.6 tests (48)
+python $S selftest16                              # 1.6 tests (68)
 python $S build --global                         # registry over all detected agent roots (dedupe local-first)
 python $S library show|search <term>|roots        # read-only global catalog queries
 ```
@@ -88,7 +90,7 @@ Telemetry is the only source of the history score and of `report`. Without it ev
 
 ## Outcomes, quality and feedback (1.6)
 
-`run` records that something happened; `outcome` records what was planned, executed, delivered and judged, and keeps every revision. Completion requires evidence. Quality is contextual per archetype and stays `not_evaluable` without evidence; automated scores carry a confidence, never objectivity. Human feedback is untrusted data: sanitized, preserved, and contradictory entries are flagged instead of overwritten. Nothing here changes routing automatically — `learning` only produces pending proposals with validation and rollback plans.
+`run` records that something happened; `outcome` records what was planned, executed, delivered and judged, and keeps every revision. Planned and executed are separate facts: a skill only gets a success rate after `outcome invoke` records that it ran, and an outcome with no such event is reported as unattributed instead of being credited to the whole plan. Completion requires evidence. Quality is contextual per archetype and stays `not_evaluable` without evidence; automated scores carry a confidence, never objectivity. Human feedback is untrusted data: sanitized, preserved, and contradictory entries are flagged instead of overwritten. Nothing here changes routing automatically — `learning` only produces pending proposals with validation and rollback plans.
 
 ## Adding a capability
 
