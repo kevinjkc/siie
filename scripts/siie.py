@@ -421,7 +421,9 @@ def build_registry(verbose=False, write=True, global_scan=False):
     problems = []
     dirs = []
     seen_dirs = set()
-    for d in sorted(SKILLS_DIR.iterdir()):
+    # A clean machine may have no agent-skill root at all: that is zero skills,
+    # not a crash. The rest of the pipeline already handles an empty registry.
+    for d in sorted(SKILLS_DIR.iterdir()) if SKILLS_DIR.is_dir() else []:
         if d.is_dir():
             dirs.append((d, str(SKILLS_DIR)))
             seen_dirs.add(str(d))
@@ -3192,8 +3194,9 @@ def selftest16(argv=None):
     tmp = Path(tempfile.mkdtemp(prefix="siie16-"))
     original_skills = globals()["SKILLS_DIR"]
     try:
-        # The suite must pass on a machine with zero installed skills too.
-        if not any((p / "SKILL.md").exists() for p in original_skills.iterdir() if p.is_dir()):
+        # The suite must pass on a machine with zero installed skills, or none at all.
+        dirs = original_skills.iterdir() if original_skills.is_dir() else []
+        if not any((p / "SKILL.md").exists() for p in dirs if p.is_dir()):
             fixture = tmp / "home-skills"
             for name, desc in (
                     ("code-review", "Review a diff for security, correctness and maintainability"),
