@@ -1,5 +1,6 @@
 {
   "files": {
+    ".gitattributes": "1be6a57f0424a01a8456c6b00e54cc85ac836453baf476e5b92ee8ea068add51",
     ".github/workflows/tests.yml": "737a746473036b8fadc3c7366813d8b4068b64534c18a02b4c95ac23c676bd7b",
     ".gitignore": "271540188ae129e9d99d3a8ad965db71df8c7cd7abfacb3580f60a5b61de5c1a",
     "CHANGELOG.md": "4ca4d54313df0497012bdd885e7b103dc1ab7fce4e06675e1fb065bcfaf25b95",

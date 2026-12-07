@@ -34,6 +34,24 @@ def load_builder():
     return mod
 
 
+def normalise(raw):
+    """Compare content, not line endings.
+
+    A clone with core.autocrlf=true writes CRLF, and every published file would
+    read as edited when nothing was touched. The bundle ships .gitattributes, but
+    a gate must not depend on the clone being configured the way CI configures it.
+    """
+    return raw.replace(b"\r\n", b"\n")
+
+
+def kind_difference(tree_path, expected):
+    """Say whether a file was edited or merely checked out with CRLF."""
+    raw = tree_path.read_bytes()
+    if hashlib.sha256(normalise(raw)).hexdigest() == expected:
+        return "only the line endings differ from the manifest (CRLF checkout; content is identical)"
+    return "content differs from the manifest"
+
+
 def inventory(root):
     return {p.relative_to(root).as_posix() for p in root.rglob("*")
             if p.is_file() and "__pycache__" not in p.parts and ".git" not in p.parts}
@@ -57,12 +75,12 @@ def check_manifest(tree, hashes_only=False):
     print("bundle: %d files declared by %s in %s" % (len(files), MANIFEST, tree.name))
     missing = sorted(rel for rel in files if rel not in present)
     changed = sorted(rel for rel in files if rel in present
-                     and hashlib.sha256((tree / rel).read_bytes()).hexdigest() != files[rel])
+                     and hashlib.sha256(normalise((tree / rel).read_bytes())).hexdigest() != files[rel])
     extra = sorted(present - set(files))
     for rel in missing:
         print("FAIL declared but missing: " + rel)
     for rel in changed:
-        print("FAIL differs from the published hash: " + rel)
+        print("FAIL differs from the published hash: %s :: %s" % (rel, kind_difference(tree / rel, files[rel])))
     for rel in extra:
         top = rel.split("/")[0]
         why = {
@@ -119,11 +137,14 @@ def main():
         missing = sorted(published - present)
         extra = sorted(present - published)
         changed = sorted(rel for rel in published & present
-                         if (produced / rel).read_bytes() != (tree / rel).read_bytes())
+                         if normalise((produced / rel).read_bytes()) != normalise((tree / rel).read_bytes()))
         for rel in missing:
             print("FAIL missing from the published tree: " + rel)
         for rel in changed:
-            print("FAIL differs from what build-public.py produces: " + rel)
+            same_as_built = normalise((produced / rel).read_bytes()) == normalise((tree / rel).read_bytes())
+            why = ("only the line endings differ (CRLF checkout; content is identical)"
+                   if same_as_built else "content differs from what build-public.py produces")
+            print("FAIL differs: %s :: %s" % (rel, why))
         for rel in extra:
             top = rel.split("/")[0]
             why = {
