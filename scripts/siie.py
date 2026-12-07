@@ -65,7 +65,7 @@ WORKFLOWS = SIEE_DIR / "workflows"
 REGISTRY = SIEE_DIR / "registry.json"
 GRAPH = SIEE_DIR / "graph.json"
 CURATION = DATA_DIR / "curation.json"
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 
 CAPABILITIES = {
     "research": "Find and verify external information from multiple sources",
