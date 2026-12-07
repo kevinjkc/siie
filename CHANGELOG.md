@@ -24,7 +24,7 @@ skills e desfechos de execução. Nenhum identifica pessoa, máquina ou caminho.
   por descrições funcionais; caminhos absolutos de host removidos da
   documentação distribuída.
 
-## Não lançado
+## 1.6.0 — 2026-12-06
 
 ### Adicionado
 - Skill instalável fora deste host: `SIEE_HOME`, `SIEE_SKILLS_DIR`, detecção
@@ -131,10 +131,8 @@ skills e desfechos de execução. Nenhum identifica pessoa, máquina ou caminho.
   (linhagens/bundles distintos); `media-use` tem o mesmo `SKILL.md` e bundles
   diferentes. Nenhum grupo foi fundido automaticamente.
 - Sync real executado com autorização em 2026-12-06, com backup e `-Check` = 0;
-  sem remote e sem publicação externa.
-
-
-## 1.6.0 — 2026-12-06
+  sem publicação externa nesta data (o repositório de engenharia não tem remote;
+  a publicação passou a ser feita pelo bundle gerado por `tools/build-public.py`).
 
 ### Adicionado
 - Outcome tracking (`outcome start|finish|set|fail|show`, `outcomes`) com correlation_id,
