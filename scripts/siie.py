@@ -3480,13 +3480,33 @@ def selftest16(argv=None):
                 and gmap["gamma"]["scope"] == "global"
                 and gmap["alpha"]["installations"] == 2
                 and gmap["gamma"]["identity_status"] == "pending_resolution")
+        # Controlled fixture: an installed skill carries only SKILL.md and scripts/,
+        # with data/ seeded into SIEE_DIR. Seeding must therefore read from an
+        # explicit "bundled" directory, never from this repository's own layout.
+        bundled = tmp / "bundled"
+        for rel, text in (("data/lexicon.json", '{"seeded": 1}'),
+                          ("data/nested/deep.json", "{}"),
+                          ("workflows/index.json", '{"workflows": []}'),
+                          ("__pycache__/ignored.txt", "not seeded")):
+            (bundled / rel).parent.mkdir(parents=True, exist_ok=True)
+            (bundled / rel).write_text(text, encoding="utf-8")
         boot = tmp / "boot"
-        bootstrap_state(boot, BUNDLED)
+        seeded = bootstrap_state(boot, bundled)
+        t.check("S47a bootstrap seeds data and workflows from the bundled source",
+                sorted(seeded) == sorted([str(boot / "data" / "lexicon.json"),
+                                          str(boot / "data" / "nested" / "deep.json"),
+                                          str(boot / "workflows" / "index.json")]),
+                str(seeded))
         (boot / "data" / "lexicon.json").write_text("{}", encoding="utf-8")
-        bootstrap_state(boot, BUNDLED)
+        again = bootstrap_state(boot, bundled)
         t.check("S47 bootstrap seeds data and workflows without overwriting",
                 (boot / "data" / "lexicon.json").read_text(encoding="utf-8") == "{}"
-                and len(list((boot / "workflows").glob("*.json"))) > 0)
+                and again == []
+                and len(list((boot / "workflows").glob("*.json"))) > 0,
+                str(again))
+        empty = bootstrap_state(tmp / "boot-empty", tmp / "bundled-absent")
+        t.check("S47b bootstrap without a bundled source seeds nothing and does not raise",
+                empty == [] and not (tmp / "boot-empty").exists(), str(empty))
         (tmp / ".claude" / "skills").mkdir(parents=True, exist_ok=True)
         os.environ["SIEE_SKILLS_DIR"] = str(lskills)
         explicit = detect_skills_dir(tmp)

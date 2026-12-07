@@ -87,7 +87,13 @@ python scripts/siie.py verify
 ```
 
 The suites run entirely on temporary fixtures and pass on a machine with zero
-installed skills.
+installed skills, both in a repository checkout and in an installed skill where
+only `SKILL.md` and `scripts/` live beside the agent.
+
+## Changes
+
+Release history and the exact behaviour of each version are in
+[`CHANGELOG.md`](CHANGELOG.md).
 
 ## License
 
