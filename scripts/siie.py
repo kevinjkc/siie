@@ -65,7 +65,23 @@ WORKFLOWS = SIEE_DIR / "workflows"
 REGISTRY = SIEE_DIR / "registry.json"
 GRAPH = SIEE_DIR / "graph.json"
 CURATION = DATA_DIR / "curation.json"
-VERSION = "1.6.1"
+def read_version(bundled=None):
+    """The VERSION file is the only source; the constant is a last-resort fallback.
+
+    A duplicated literal had already drifted once: installed 1.6.1 answered 1.6.0.
+    """
+    for base in (bundled, BUNDLED):
+        if base is None:
+            continue
+        try:
+            text = (Path(base) / "VERSION").read_text(encoding="utf-8").strip()
+        except OSError:
+            continue
+        if text:
+            return text
+    return "1.6.1"
+
+VERSION = read_version()
 
 CAPABILITIES = {
     "research": "Find and verify external information from multiple sources",
