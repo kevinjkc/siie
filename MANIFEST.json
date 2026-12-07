@@ -17,7 +17,7 @@
     "data/curation.json": "b3c80cb4c2ff37425081d52aafbe1d2b385ded5d4254e8e3ca23059403ec3754",
     "data/lexicon.json": "d41d5e3d945c0e7c9b08210a49c103b1a0385f706a4eed5f61b117c5fd533458",
     "data/providers.json": "b12d619a7584f1efa543db42f94c458953db166447c5ec51a5ce6d4cc59fdd20",
-    "scripts/siie.py": "1724a8398f352f01f92adb0b013c7d5346c5aaa7f6f5aef1349b5f4513cf5f2e",
+    "scripts/siie.py": "dbed82c27d554e0f2d6363e5219b6fc39f299c682534383f9bf8f80a63f68755",
     "workflows/automate.json": "812a6faba5ee6fe3f65295ba17eba030e84de501052f6fb6c67ab20f395cd7c0",
     "workflows/build-feature.json": "36872a2dd39fd5ffb78115081c23d835c3ff6dc94ba48a66c68ad009341a1cf7",
     "workflows/clone-product.json": "545526bec1a4eca8f2e005ab8e109605bc8260dca3e3a928a934ca0775e362bf",

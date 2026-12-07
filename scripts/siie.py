@@ -3851,9 +3851,17 @@ def selftest16(argv=None):
           host_paths = (str(Path.home()), str(SIEE_DIR), str(BUNDLED))
           # A checkout resolves its skills root from the repository; an installed skill
           # has nowhere to scan, so the diagnostic must point at the seeding step.
+          # Windows hands out 8.3 names for TEMP on CI runners (RUNNER~1) while the
+          # engine reports the resolved path: same directory, two spellings.
+          def _names(*paths):
+              out = []
+              for p in paths:
+                  out += [str(p), str(Path(p).resolve())]
+              return out
           t.check("S50 an installed skill has no catalog and names where it looked",
                   rc_l == 3 and "no catalog" in out_l
-                  and str(home_inst) in out_l and str(inst) in out_l, out_l.strip()[:400])
+                  and any(n in out_l for n in _names(home_inst))
+                  and any(n in out_l for n in _names(inst)), out_l.strip()[:400])
           # Only the operator's own home may appear: never this engineering checkout,
           # never a catalog scanned on another machine.
           leaked = [str(p) for p in (skill_base, BUNDLED) if str(p).lower() in out_l.lower()]
@@ -3892,7 +3900,8 @@ def selftest16(argv=None):
                                capture_output=True, text=True, env=env_b, timeout=180)
           t.check("S50e a command needing the lexicon names both paths when absent",
                   p_p.returncode != 0 and "lexicon.json not found" in (p_p.stderr or "")
-                  and str(home_bare) in (p_p.stderr or "") and str(bare) in (p_p.stderr or "")
+                  and any(n in (p_p.stderr or "") for n in _names(home_bare))
+                  and any(n in (p_p.stderr or "") for n in _names(bare))
                   and not (p_p.stdout or "").strip(),
                   ((p_p.stdout or "") + (p_p.stderr or "")).strip()[:200])
         globals()["SKILLS_DIR"] = saved_skills
