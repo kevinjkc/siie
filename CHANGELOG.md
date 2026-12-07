@@ -20,6 +20,18 @@ skills e desfechos de execução. Nenhum identifica pessoa, máquina ou caminho.
   nenhum caminho absoluto da máquina.
 - A verificação de dependência ausente deixou de depender do binário estar
   instalado na máquina: passou a forçar o cenário de binário faltando.
+- O programa respondia com a versão anterior. O motor trazia a versão fixa no
+  próprio código e nunca lia o arquivo `VERSION`, que já estava correto: a 1.6.1
+  instalada respondia `1.6.0` e gravava `1.6.0` no histórico de saúde. Agora a
+  versão vem do arquivo empacotado, com a constante apenas como reserva.
+
+### Adicionado
+- O CI passou a instalar a skill como o usuário a recebe — diretório com apenas
+  `SKILL.md`, `scripts/`, `data/`, `workflows/` e `VERSION`, estado e `HOME`
+  isolados — e a rodar as quatro suítes ali, nas quatro combinações de sistema e
+  Python, além de `npx skills add`. Antes, tudo rodava só num clone, que é o
+  motivo de o defeito acima ter passado despercebido. Um fixture separado prova,
+  também no CI, que um binário ausente é motivo de rejeição.
 
 ### Alterado
 - Referências a documentos internos do repositório de engenharia substituídas
