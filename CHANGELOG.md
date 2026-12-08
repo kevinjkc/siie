@@ -7,7 +7,100 @@ estão no repositório privado de engenharia. Identificadores citados
 (`inv_…`, `rf…`) são dados públicos do próprio projeto: inventário provisório de
 skills e desfechos de execução. Nenhum identifica pessoa, máquina ou caminho.
 
-## Não publicada — correções 1.6.x
+## 1.6.2 — 2026-12-08
+
+Preparada em 2026-12-07; publicada em 2026-12-08. O drift de catálogo local
+medido em 2026-12-07 está em docs/30 e não bloqueia esta versão.
+
+Fecha o ciclo que a 1.6.1 abriu: pela primeira vez um gate prova que a árvore
+julgada é a árvore publicada, e que essa prova não depende de como o clone foi
+configurado.
+
+### Adicionado
+- Gate de paridade verificável **sem tooling de engenharia**. O pacote publicado
+  carrega `MANIFEST.json` (caminho → sha256 de cada arquivo) e zero ferramentas de
+  build; o verificador lê o manifesto e julga o checkout contra ele. Quando
+  `build-public.py` está presente, o mesmo verificador roda o builder e compara
+  byte a byte, além dos hashes (`--hashes-only` para o caso em que o
+  `installed-layout` do mesmo commit já passou). Antes disso, o job de paridade
+  tentava usar `tools/build-public.py` em todo push do repositório público, onde
+  ele nunca existe: o gate morria na importação.
+- `.gitattributes` no bundle publicado: `* text=auto eol=lf`, `*.yml eol=lf`,
+  `*.ps1 eol=crlf`. Sem ele, nada normalizava o fim de linha no checkout.
+- Modelo de execução `siie.execution_event/1` em
+  `telemetry/execution_events.jsonl`, com quatro eventos
+  (`skill_invoked`, `skill_completed`, `skill_failed`, `run_completed`) e schema
+  extensível. `event_id` é derivado do conteúdo: reenviar o mesmo fato não
+  duplica a linha, a ingestão é idempotente.
+- `outcome invoke <run_id> skill=<id> [step=…]` e
+  `outcome skill <run_id> skill=<id> status=success|failure [evidence=…]`
+  registram o que de fato foi chamado.
+
+### Corrigido
+- **Atribuição honesta.** A confiabilidade por skill atribuía o resultado a toda
+  skill **planejada**: um plano com 16 skills e duas executadas creditava as 16.
+  Agora só skill com `skill_invoked` tem taxa, e `skill_failed` conta como falha
+  daquela skill. Outcome sem eventos fica `unattributed` — desconhecido, nunca 0
+  e nunca sucesso. Medido: `attribution: attributed=0 unattributed=2` (os dois
+  outcomes existentes foram gravados antes de existir evento; os registros não são
+  reescritos nem reinterpretados). Ocupação produtiva segue `n=0` e o relatório
+  diz que não sabe, em vez de inventar taxa.
+- `--version` e `--help` não escrevem **nada**, em nenhuma árvore. Semeavam
+  `data/` e `workflows/` antes de interpretar o argumento: numa home vazia criavam
+  23 arquivos para responder uma pergunta sobre o programa. A causa era a
+  resolução do léxico no nível do módulo, antes de `main()` ler `argv`; a camada
+  semântica passou a carregar sob demanda e um comando que realmente precisa do
+  léxico falha nomeando os dois caminhos procurados, sem responder plano falso.
+- Defeito de portabilidade do `selftest16` no Windows: o runner entrega `TEMP`
+  como nome curto 8.3 (`RUNNER~1`) e o motor reporta o caminho resolvido
+  (`runneradmin`) — mesmo diretório, duas grafias, e a asserção comparava a string
+  crua. A verificação passou a aceitar as duas formas. Só apareceu porque a
+  cobertura do layout instalado deixou de ser inalcançável neste mesmo ciclo.
+- Defeito de portabilidade do `selftest16` no bundle: um bloco dependia do
+  catálogo de skills do host. O teste agora constrói sua própria fixture e é
+  autocontido, então roda igual no clone e no pacote publicado.
+- Contagem de verificações da suíte de 1.6 em `SKILL.md` estava em 48; são 68.
+- O verificador de paridade não é mais refém do clone: normaliza `\r\n` → `\n`
+  antes de hashear, e a mensagem de divergência distingue `content differs from
+  the manifest` de `only the line endings differ (CRLF checkout; content is
+  identical)`. Um `FAIL` que não separa as duas coisas custa uma sessão inteira
+  de diagnóstico.
+
+- **Diagnóstico do menu `/skill:<nome>`.** O menu do app não lê o disco: vem da
+  resposta `skills/list` do app-server e é filtrada no cliente por
+  `enabled && userInvocable !== false`, com deduplicação por nome. Medido com o
+  app aberto, o ledger do host registra `failed to scan skill path … (os error
+  1450)` — `ERROR_FILE_SYSTEM_QUOTA_EXCEEDED` — em
+  `~/.agents/skills/skill-doctor` e em
+  `performance-profiling/references/energy-diagnostics.md` com a máquina em 100%
+  de CPU e 0,8 GB livres de 9,8 GB: o que a varredura não lê sai da lista mesmo
+  com o arquivo íntegro. Somam-se duas causas já visíveis no ledger: escolha de
+  fonte de skills por thread (raízes de plugin não contêm as skills locais) e
+  567 metadados descartados por `openai.yaml` inválido
+  (`unknown variant CHAT`). Não há teto de itens nem de tokens no caminho: o
+  filtro do cliente usa `limit = Infinity`.
+
+### Alterado
+- O CI do repositório público ganhou o job `parity` (exige push manual do
+  workflow: o token do ambiente não tem escopo `workflow`) e o `release-gate` usa
+  `--hashes-only`.
+
+### Lição registrada: medir, não presumir
+- Três defeitos desta sessão só apareceram porque foram medidos em vez de
+  presumidos, e cada um era invisível de dentro do ambiente que o autor
+  considerava "o produto":
+  1. `--version` respondia diferente no checkout e na árvore instalada;
+  2. `file_count` do inventário discordava do que o motor enumerava, porque
+     medições do "mesmo" objeto usavam réguas diferentes;
+  3. o mesmo commit julgava verde com `core.autocrlf=false` e vermelho com
+     `core.autocrlf=true`, porque o manifesto hashava LF e o verificador comparava
+     os bytes do working copy. O `.gitattributes`, que normaliza a linha, não
+     estava no bundle.
+  Nenhum desses falhava um teste; todos tinham teste ao redor. A regra que fica:
+  um número reportado sem a régua que o produziu não é evidência, e uma suíte
+  verde só prova o ambiente em que rodou — clone, instalação, árvore de trabalho e
+  artefato publicado são quatro evidências distintas (`docs/30`).
+## Não publicada — correções 1.6.x (rascunho absorvido pelo 1.6.2)
 
 ### Corrigido
 - `--version` e `--help` semeavam `data/` e `workflows/` antes de interpretar o
