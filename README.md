@@ -34,14 +34,14 @@ service to run.
 The easiest path is the skills CLI:
 
 ```bash
-npx skills add kevinjkc/siie
+npx skills add kevinjkc/siee
 ```
 
 Manual install: clone the repository into your agent's skills directory, for
-example `~/.agents/skills/siie` or `~/.claude/skills/siie`:
+example `~/.agents/skills/siee` or `~/.claude/skills/siee`:
 
 ```bash
-git clone https://github.com/kevinjkc/siie.git ~/.agents/skills/siie
+git clone https://github.com/kevinjkc/siee.git ~/.agents/skills/siee
 ```
 
 ## First run
@@ -49,7 +49,7 @@ git clone https://github.com/kevinjkc/siie.git ~/.agents/skills/siie
 Run from the installed skill directory:
 
 ```bash
-cd ~/.agents/skills/siie
+cd ~/.agents/skills/siee
 python scripts/siie.py build
 python scripts/siie.py plan "review this pull request for security"
 python scripts/siie.py verify
@@ -104,6 +104,12 @@ only `SKILL.md` and `scripts/` live beside the agent.
 Release history and the exact behaviour of each version are in
 [`CHANGELOG.md`](CHANGELOG.md).
 
+## Development
+
+SIEE is developed with AI assistance (open-source coding AI, via DeepAI Code
+Desktop), with direction, review and testing by the author. Every release is
+reviewed and verified by hand before publishing.
+
 ## License
 
 SIEE is licensed under the **Apache License, Version 2.0**.
@@ -119,3 +125,12 @@ not grant trademark rights and comes without warranty.
 ## Author
 
 Kevin Richard Jose Vilarim Cavalcanti — [@kevinjkc](https://github.com/kevinjkc).
+
+## Resumo em português
+
+O SIEE transforma as skills instaladas no seu agente em um registro de
+capacidades: ele planeja o trabalho passo a passo, explica cada escolha (e
+cada rejeição), registra o que realmente aconteceu e mede a qualidade do
+roteamento ao longo do tempo. É um único arquivo Python da biblioteca padrão,
+sem dependências, sem rede e sem serviços para rodar. Desenvolvido com apoio
+de IA, com direção, revisão e testes por Kevin Richard.
